@@ -122,5 +122,6 @@
     <string name="rec_notif_text">Нажмите «Стоп», чтобы завершить</string>
     <string name="rec_stop">Стоп</string>
     <string name="rec_failed">Не удалось начать запись: %1$s</string>
+    <string name="rec_silent">Запись пустая: микрофон занимало приложение звонка (Zoom, Teams, звонок в браузере). Во время звонка Android не даёт записывать другим приложениям — см. README.</string>
     <string name="no_audio_track">в файле нет аудиодорожки</string>
 </resources>

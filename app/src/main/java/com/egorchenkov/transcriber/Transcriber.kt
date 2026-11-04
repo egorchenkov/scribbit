@@ -28,20 +28,27 @@ class Transcriber(
 
     private val vad = Vad(ctx.assets, vadConfig("silero_vad.onnx", spec.maxChunkSec))
 
-    // Диаризация: несколько однопоточных экземпляров — окна считаются параллельно
-    private val diarizers: List<OfflineSpeakerDiarization> = if (!diarize) emptyList() else List(diarParallel()) {
-        OfflineSpeakerDiarization(
-            null,
-            diarizationConfig(
-                mm.file(Models.diarization, "segmentation.int8.onnx").absolutePath,
-                mm.file(Models.diarization, "embedding.onnx").absolutePath,
-                1,
-            ),
-        )
+    // Диаризация: несколько однопоточных экземпляров — окна считаются параллельно.
+    // Не загрузилась (файлы модели пропали/испорчены) — распознаём без говорящих, а не роняем задачу.
+    private val diarizers: List<OfflineSpeakerDiarization> = if (!diarize) emptyList() else try {
+        List(diarParallel()) {
+            OfflineSpeakerDiarization(
+                null,
+                diarizationConfig(
+                    mm.file(Models.diarization, "segmentation.int8.onnx").absolutePath,
+                    mm.file(Models.diarization, "embedding.onnx").absolutePath,
+                    1,
+                ),
+            )
+        }
+    } catch (e: Exception) {
+        BgLog.log("диаризация не загрузилась (${e.message}) — без разделения говорящих, модель помечена к повторной загрузке")
+        mm.markBroken(Models.diarization)
+        emptyList()
     }
 
     // Сшивка говорящих между окнами диаризации
-    private val embedder: SpeakerEmbeddingExtractor? = if (!diarize) null else SpeakerEmbeddingExtractor(
+    private val embedder: SpeakerEmbeddingExtractor? = if (diarizers.isEmpty()) null else SpeakerEmbeddingExtractor(
         null,
         SpeakerEmbeddingExtractorConfig(mm.file(Models.diarization, "embedding.onnx").absolutePath, threads),
     )

@@ -26,6 +26,19 @@ class RecorderService : Service() {
     private var recorder: MediaRecorder? = null
     private var file: File? = null
 
+    // Микрофон, занятый приложением звонка (Zoom, Teams, WebRTC), Android 10+ отдаёт другим тишиной —
+    // замечаем по нулевой громкости, чтобы сказать об этом, а не молча терять запись
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var peak = 0
+    private val sampler = object : Runnable {
+        override fun run() {
+            recorder?.let { r ->
+                peak = maxOf(peak, runCatching { r.maxAmplitude }.getOrDefault(0))
+                handler.postDelayed(this, 500)
+            }
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -70,6 +83,9 @@ class RecorderService : Service() {
             r.start()
             recorder = r
             file = f
+            peak = 0
+            handler.postDelayed(sampler, 500)
+            BgLog.log("запись: старт")
             _state.value = RecState(SystemClock.elapsedRealtime(), f.name)
         } catch (e: Exception) {
             _state.value = null
@@ -84,14 +100,18 @@ class RecorderService : Service() {
         val f = file
         recorder = null
         file = null
+        handler.removeCallbacks(sampler)
         if (r != null && f != null) {
             val ok = runCatching { r.stop() }.isSuccess
             r.release()
+            BgLog.log("запись: стоп, сохранена=$ok, ${f.length() / 1024} КБ, пик громкости=$peak")
             if (ok && f.length() > 0) {
                 // Копия в Music/Transcriber — источник для повторной транскрибации
                 Jobs.add(f.name, f, source = copyToMusic(f)?.toString())
+                if (peak == 0) _error.value = getString(R.string.rec_silent)
             } else {
                 f.delete()
+                _error.value = getString(R.string.rec_silent)
             }
         }
         _state.value = null

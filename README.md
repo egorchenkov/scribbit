@@ -17,6 +17,15 @@ leaves the device. Free and open source (MIT).
 - Survives being killed by the system: work resumes from the last finished 5-minute part.
 - Interface in English, Russian and Uzbek (follows the system language).
 
+## Recording calls (Zoom, Teams, browser calls)
+An ordinary app cannot record a call running on the same phone. On Android 10+ the call app holds
+the microphone as a private source, so other apps get silence, and the other participants' audio
+is available only to system apps. Scribbit warns when a recording comes out silent.
+What works:
+- record on a second phone or voice recorder next to the speakerphone, then “Share” to Scribbit;
+- record the meeting in Zoom or Teams, download the audio and “Share” it to Scribbit;
+- capture system audio on a computer and open the file in Scribbit.
+
 ## Install
 1. Download `Scribbit-X.Y.Z.apk` from [Releases](../../releases) and open it on the phone
    (allow installation from this source). Requires Android 8+ on 64-bit ARM (arm64-v8a) —

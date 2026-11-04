@@ -110,6 +110,9 @@ sealed interface ModelState {
 
 private val installLock = Any()
 
+/** Суффикс файла, пока его качает DownloadManager. */
+private const val PART = ".part"
+
 class ModelManager(private val ctx: Context) {
     private val dm = ctx.getSystemService(DownloadManager::class.java)
     private val prefs = ctx.getSharedPreferences("downloads", Context.MODE_PRIVATE)
@@ -118,7 +121,31 @@ class ModelManager(private val ctx: Context) {
     fun file(spec: ModelSpec, name: String) = File(dir(spec), name)
     private fun marker(spec: ModelSpec) = File(dir(spec), ".complete")
 
-    fun isInstalled(spec: ModelSpec) = marker(spec).exists()
+    /**
+     * Установлена = есть маркер и все файлы на месте. Файлы могли пропасть после установки
+     * (очистка «Загрузок» удаляет скачанное DownloadManager'ом, чистильщики производителя) —
+     * тогда маркер снимаем, и модель предлагается скачать заново, а не падает нативный движок.
+     */
+    fun isInstalled(spec: ModelSpec): Boolean {
+        if (!marker(spec).exists()) return false
+        val sizes = marker(spec).readLines().mapNotNull { l ->
+            l.split('\t').takeIf { it.size == 2 }?.let { (n, len) -> len.toLongOrNull()?.let { n to it } }
+        }.toMap()
+        val ok = spec.files.all { f ->
+            val file = file(spec, f.name)
+            file.exists() && file.length() > 0 && (sizes[f.name]?.let { it == file.length() } ?: true)
+        }
+        if (!ok) {
+            marker(spec).delete()
+            BgLog.log("модель ${spec.id}: файлы пропали или повреждены — нужна повторная загрузка")
+        }
+        return ok
+    }
+
+    /** Отметить модель повреждённой (движок не смог её загрузить): при следующем опросе её предложат скачать. */
+    fun markBroken(spec: ModelSpec) {
+        marker(spec).delete()
+    }
 
     fun download(spec: ModelSpec) {
         cancel(spec)
@@ -126,7 +153,9 @@ class ModelManager(private val ctx: Context) {
         val ids = spec.files.map { f ->
             val req = DownloadManager.Request(Uri.parse(f.url))
                 .setTitle("${spec.title(ctx)}: ${f.name}")
-                .setDestinationInExternalFilesDir(ctx, "models", "${spec.id}/${f.name}")
+                                // Временное имя: после загрузки файл переименовывается, и запись DownloadManager
+                // больше не указывает на модель — очистка «Загрузок» её не удалит
+                .setDestinationInExternalFilesDir(ctx, "models", "${spec.id}/${f.name}$PART")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
                 .setAllowedOverMetered(true)
                 .setAllowedOverRoaming(true)
@@ -191,12 +220,18 @@ class ModelManager(private val ctx: Context) {
         if (isInstalled(spec)) return
         spec.files.forEach { f ->
             val file = file(spec, f.name)
+            val part = File(file.path + PART)
+            if (part.exists()) {
+                file.delete()
+                require(part.renameTo(file)) { ctx.getString(R.string.file_missing, f.name) }
+            }
             require(file.exists() && file.length() > 0) { ctx.getString(R.string.file_missing, f.name) }
         }
         if (spec.onnxMetadata.isNotEmpty()) {
             OnnxMeta.append(file(spec, spec.files.first().name), spec.onnxMetadata)
         }
-        marker(spec).writeText("ok")
+        // Размеры файлов в маркере: isInstalled ловит и пропажу, и обрезанный файл
+        marker(spec).writeText(spec.files.joinToString("") { "${it.name}\t${file(spec, it.name).length()}\n" })
     }
 
     fun asrConfig(spec: ModelSpec, language: String, threads: Int): OfflineModelConfig {

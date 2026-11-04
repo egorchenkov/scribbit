@@ -123,5 +123,6 @@
     <string name="rec_notif_text">Tugatish uchun «Toʻxtatish»ni bosing</string>
     <string name="rec_stop">Toʻxtatish</string>
     <string name="rec_failed">Yozishni boshlab boʻlmadi: %1$s</string>
+    <string name="rec_silent">Yozuv boʻsh: mikrofonni qoʻngʻiroq ilovasi (Zoom, Teams, brauzerdagi qoʻngʻiroq) band qilgan. Qoʻngʻiroq paytida Android boshqa ilovalarga yozishga ruxsat bermaydi — README ga qarang.</string>
     <string name="no_audio_track">faylda audio yoʻl yoʻq</string>
 </resources>

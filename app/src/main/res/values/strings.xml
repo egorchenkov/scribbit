@@ -130,5 +130,6 @@
     <string name="rec_notif_text">Tap “Stop” to finish</string>
     <string name="rec_stop">Stop</string>
     <string name="rec_failed">Could not start recording: %1$s</string>
+    <string name="rec_silent">Recording is silent: the microphone was taken by a call app (Zoom, Teams, browser call). Android does not let other apps record during a call — see README.</string>
     <string name="no_audio_track">the file has no audio track</string>
 </resources>

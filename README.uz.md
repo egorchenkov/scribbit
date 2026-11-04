@@ -20,6 +20,15 @@ hech narsa qurilmadan chiqmaydi. Bepul, ochiq kodli (MIT).
 - Tizim jarayonni toʻxtatsa ham ish oxirgi tayyor 5 daqiqalik qismdan davom etadi.
 - Interfeys oʻzbek, rus va ingliz tillarida (tizim tiliga qarab).
 
+## Qoʻngʻiroqlarni yozish (Zoom, Teams, brauzerdagi qoʻngʻiroq)
+Oddiy ilova qoʻngʻiroq ketayotgan telefonning oʻzida uni yozib ololmaydi. Android 10+ da qoʻngʻiroq
+ilovasi mikrofonni maxfiy manba sifatida band qiladi, boshqa ilovalar jimlik oladi, suhbatdoshlar
+ovozi esa faqat tizim ilovalariga beriladi. Bunda Scribbit yozuv boʻshligi haqida ogohlantiradi.
+Nima ishlaydi:
+- ikkinchi telefon yoki diktofonda baland ovozli aloqa yonida yozib, Scribbit ga «Ulashish»;
+- uchrashuvni Zoom yoki Teams orqali yozib, audioni yuklab Scribbit ga «Ulashish»;
+- kompyuterda tizim ovozini yozib, faylni Scribbit da ochish.
+
 ## Oʻrnatish
 1. [Releases](../../releases) sahifasidan `Scribbit-X.Y.Z.apk` ni yuklab oling va telefonda oching
    (shu manbadan oʻrnatishga ruxsat bering). Android 8+ va 64-bitli ARM (arm64-v8a) kerak —
