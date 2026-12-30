@@ -43,6 +43,11 @@ Scribbit превращает запись совещания, голосово�
 
 - GigaAM v3 punct CTC — русский, Sber, MIT.
 - GigaAM Multilingual CTC — узбекский / русский / казахский, MIT.
+- [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — компактные модели Telegram с пунктуацией (Apache 2.0).
+  В настройках скачайте и выберите **TinyASR UZ** (около 35 МиБ). Под карточкой появится выбор
+  латиницы, кириллицы или экспериментального режима «Узбекский + русский». **TinyASR RU**
+  (около 34 МиБ) подходит для чётких русских голосовых. Для записи издалека рекомендуем GigaAM v3.
+  Модели по умолчанию сохранены. [Сравнение на 200 записях](docs/tinyasr.md).
 - Whisper Small (int8) — OpenAI, MIT.
 - Разделение говорящих: pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
 - Детектор речи Silero VAD (MIT) — встроен в APK.

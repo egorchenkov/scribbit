@@ -94,7 +94,7 @@
     <string name="section_bg">Background work</string>
     <string name="section_text">Text</string>
     <string name="timestamps">Timestamps [mm:ss]</string>
-    <string name="about">Everything is recognized on the phone; audio never leaves the device. Internet is needed only to download models.\nVersion %1$s · engine sherpa-onnx 1.13.8</string>
+    <string name="about">Everything is recognized on the phone; audio never leaves the device. Internet is needed only to download models.\nVersion %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Downloading %1$d%% of %2$d MB</string>
     <string name="installed">✓ Downloaded · %1$d MB</string>
     <string name="error_colon">Error: %1$s</string>
@@ -106,8 +106,16 @@
     <string name="model_gigaam_desc">The best model for Russian speech (Sber): punctuation and capitalization, about half the errors of Whisper and 4–5× faster. Russian only.</string>
     <string name="model_gml_title">Uzbek (+ Russian, Kazakh) — GigaAM Multilingual</string>
     <string name="model_gml_desc">Multilingual GigaAM: Uzbek (~10–14% word error rate; plain Whisper barely works for Uzbek), plus Russian and Kazakh. No punctuation, lowercase. Detects the language itself.</string>
+    <string name="model_tiny_uz_title">Uzbek — TinyASR UZ</string>
+    <string name="model_tiny_uz_desc">Compact Telegram model with punctuation. Select this model to choose a script or enable mixed speech.</string>
+    <string name="model_tiny_ru_title">Russian — TinyASR RU</string>
+    <string name="model_tiny_ru_desc">Compact Telegram model for clear speech. Quiet words may be missed. We recommend GigaAM v3 for meetings.</string>
+    <string name="tiny_uz_mode">TinyASR UZ output</string>
+    <string name="tiny_latin">Latin</string>
+    <string name="tiny_cyrillic">Cyrillic</string>
+    <string name="tiny_mixed">Uzbek + Russian (experimental)</string>
     <string name="model_whisper_title">English and other languages — Whisper Small</string>
-    <string name="model_whisper_desc">OpenAI Whisper (99 languages). Good for English; Russian is worse than GigaAM, Uzbek is very poor (use GigaAM Multilingual). Language is chosen below. 4–5× slower than GigaAM.</string>
+    <string name="model_whisper_desc">OpenAI Whisper (99 languages). Good for English; Russian is worse than GigaAM, Uzbek is very poor (use TinyASR UZ or GigaAM Multilingual). Language is chosen below. 4–5× slower than GigaAM.</string>
     <string name="model_diar_title">Speaker separation</string>
     <string name="model_diar_desc">pyannote-segmentation 3.0 + TitaNet voice embeddings. For meeting recordings: the text is labeled “Speaker 1”, “Speaker 2”…</string>
     <string name="dl_interrupted">download interrupted</string>

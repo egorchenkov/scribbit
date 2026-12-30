@@ -1,6 +1,5 @@
 package com.egorchenkov.transcriber
 
-import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineSpeakerDiarization
 import com.k2fsa.sherpa.onnx.OfflineSpeakerDiarizationSegment
 import com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor
@@ -62,7 +61,7 @@ class Checkpoint(
 typealias AudioSource = ((FloatArray, Float) -> Boolean) -> Unit
 
 class Pipeline(
-    private val recognizer: OfflineRecognizer,
+    private val recognizer: SegmentRecognizer,
     private val vad: Vad,
     /**
      * Экземпляры диаризации (каждый однопоточный). Несколько окон обрабатываются параллельно:
@@ -377,18 +376,9 @@ class Pipeline(
 
     private class Turn(val start: Float, var end: Float, val speaker: Int)
 
-    private fun recognize(samples: FloatArray): String? = timed("распознавание") { recognizeNow(samples) }
-
-    private fun recognizeNow(samples: FloatArray): String? {
-        val stream = recognizer.createStream()
-        try {
-            stream.acceptWaveform(samples, SAMPLE_RATE)
-            recognizer.decode(stream)
-            val text = TextCleanup.clean(recognizer.getResult(stream).text)
-            return text.takeIf { it.isNotEmpty() && !isHallucination(it) }
-        } finally {
-            stream.release()
-        }
+    private fun recognize(samples: FloatArray): String? = timed("распознавание") {
+        val text = TextCleanup.clean(recognizer.decode(samples))
+        text.takeIf { it.isNotEmpty() && !isHallucination(it) }
     }
 
     // Типичные «галлюцинации» Whisper на тишине и шуме

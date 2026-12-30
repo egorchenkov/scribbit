@@ -5,6 +5,8 @@ plugins {
     application
 }
 
+dependencies { implementation("org.json:json:20240303") }
+
 kotlin {
     jvmToolchain(17)
     compilerOptions { freeCompilerArgs.add("-Xlambdas=class") }
@@ -15,6 +17,9 @@ sourceSets.main {
     kotlin.include(
         "com/k2fsa/**",
         "com/egorchenkov/transcriber/Pipeline.kt",
+        "com/egorchenkov/transcriber/SegmentRecognizer.kt",
+        "com/egorchenkov/transcriber/TinyRecognizer.kt",
+        "com/egorchenkov/transcriber/TinyPackage.kt",
         "com/egorchenkov/transcriber/Configs.kt",
         "com/egorchenkov/transcriber/Formatter.kt",
         "com/egorchenkov/transcriber/Texts.kt",

@@ -15,6 +15,10 @@ class Settings(ctx: Context) {
         get() = p.getString("language", defaultLanguage())!!
         set(v) = p.edit().putString("language", v).apply()
 
+    var uzbekMode: UzbekMode
+        get() = UzbekMode.fromCode(p.getString("tinyUzbekMode", null))
+        set(v) = p.edit().putString("tinyUzbekMode", v.code).apply()
+
     var timestamps: Boolean
         get() = p.getBoolean("timestamps", true)
         set(v) = p.edit().putBoolean("timestamps", v).apply()

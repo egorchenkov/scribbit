@@ -88,7 +88,7 @@
     <string name="section_bg">Работа в фоне</string>
     <string name="section_text">Текст</string>
     <string name="timestamps">Метки времени [мм:сс]</string>
-    <string name="about">Всё распознаётся на телефоне, аудио никуда не отправляется. Интернет нужен только для скачивания моделей.\nВерсия %1$s · движок sherpa-onnx 1.13.8</string>
+    <string name="about">Всё распознаётся на телефоне, аудио никуда не отправляется. Интернет нужен только для скачивания моделей.\nВерсия %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Загрузка %1$d%% из %2$d МБ</string>
     <string name="installed">✓ Скачана · %1$d МБ</string>
     <string name="error_colon">Ошибка: %1$s</string>
@@ -99,8 +99,16 @@
     <string name="model_gigaam_desc">Лучшая модель для русской речи (Сбер): пунктуация и заглавные буквы, ошибок примерно вдвое меньше, чем у Whisper, и работает в 4–5 раз быстрее. Только русский язык.</string>
     <string name="model_gml_title">Узбекский (+ русский, казахский) — GigaAM Multilingual</string>
     <string name="model_gml_desc">Мультиязычная GigaAM: узбекский (~10–14% ошибок в словах; обычный Whisper на узбекском почти не работает), также русский и казахский. Без пунктуации, строчными буквами. Язык определяет сама.</string>
+    <string name="model_tiny_uz_title">Узбекский — TinyASR UZ</string>
+    <string name="model_tiny_uz_desc">Компактная модель Telegram с пунктуацией. Выберите модель, чтобы настроить алфавит или включить смешанную речь.</string>
+    <string name="model_tiny_ru_title">Русский — TinyASR RU</string>
+    <string name="model_tiny_ru_desc">Лёгкая модель Telegram для чёткой речи. На тихих записях может пропускать слова. Для совещаний рекомендуем GigaAM v3.</string>
+    <string name="tiny_uz_mode">Текст TinyASR UZ</string>
+    <string name="tiny_latin">Латиница</string>
+    <string name="tiny_cyrillic">Кириллица</string>
+    <string name="tiny_mixed">Узбекский + русский (эксперимент)</string>
     <string name="model_whisper_title">Английский и другие языки — Whisper Small</string>
-    <string name="model_whisper_desc">OpenAI Whisper (99 языков). Хорош для английского; русский — хуже GigaAM, узбекский — очень плохо (для него — GigaAM Multilingual). Язык выбирается ниже. Медленнее GigaAM в 4–5 раз.</string>
+    <string name="model_whisper_desc">OpenAI Whisper (99 языков). Хорош для английского; русский — хуже GigaAM, узбекский — очень плохо (выберите TinyASR UZ или GigaAM Multilingual). Язык выбирается ниже. Медленнее GigaAM в 4–5 раз.</string>
     <string name="model_diar_title">Разделение говорящих</string>
     <string name="model_diar_desc">pyannote-segmentation 3.0 + голосовые отпечатки TitaNet. Нужно для записей переговоров: текст размечается «Спикер 1», «Спикер 2»…</string>
     <string name="dl_interrupted">загрузка прервана</string>

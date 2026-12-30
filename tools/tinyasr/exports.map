@@ -1,0 +1,4 @@
+{
+    global: Java_com_egorchenkov_transcriber_TinyRecognizer_*;
+    local: *;
+};

@@ -89,7 +89,7 @@
     <string name="section_bg">Fonda ishlash</string>
     <string name="section_text">Matn</string>
     <string name="timestamps">Vaqt belgilari [dd:ss]</string>
-    <string name="about">Hammasi telefonda taniladi, audio hech qayerga yuborilmaydi. Internet faqat modellarni yuklab olish uchun kerak.\nVersiya %1$s · dvigatel sherpa-onnx 1.13.8</string>
+    <string name="about">Hammasi telefonda taniladi, audio hech qayerga yuborilmaydi. Internet faqat modellarni yuklab olish uchun kerak.\nVersiya %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Yuklanmoqda %1$d%% / %2$d MB</string>
     <string name="installed">✓ Yuklab olingan · %1$d MB</string>
     <string name="error_colon">Xato: %1$s</string>
@@ -100,8 +100,16 @@
     <string name="model_gigaam_desc">Rus nutqi uchun eng yaxshi model (Sber): tinish belgilari va bosh harflar, xatolar Whisper’dan taxminan ikki baravar kam, 4–5 marta tezroq. Faqat rus tili.</string>
     <string name="model_gml_title">Oʻzbekcha (+ ruscha, qozoqcha) — GigaAM Multilingual</string>
     <string name="model_gml_desc">Koʻp tilli GigaAM: oʻzbekcha (soʻzlarda ~10–14% xato; oddiy Whisper oʻzbekchada deyarli ishlamaydi), shuningdek ruscha va qozoqcha. Tinish belgilarisiz, kichik harflarda. Tilni oʻzi aniqlaydi.</string>
+    <string name="model_tiny_uz_title">Oʻzbekcha — TinyASR UZ</string>
+    <string name="model_tiny_uz_desc">Tinish belgilarini qoʻyadigan ixcham Telegram modeli. Alifboni tanlash yoki aralash nutqni yoqish uchun ushbu modelni tanlang.</string>
+    <string name="model_tiny_ru_title">Ruscha — TinyASR RU</string>
+    <string name="model_tiny_ru_desc">Aniq nutq uchun ixcham Telegram modeli. Past ovozdagi soʻzlarni oʻtkazib yuborishi mumkin. Yigʻilishlar uchun GigaAM v3 tavsiya etiladi.</string>
+    <string name="tiny_uz_mode">TinyASR UZ matni</string>
+    <string name="tiny_latin">Lotin</string>
+    <string name="tiny_cyrillic">Kirill</string>
+    <string name="tiny_mixed">Oʻzbekcha + ruscha (sinov)</string>
     <string name="model_whisper_title">Inglizcha va boshqa tillar — Whisper Small</string>
-    <string name="model_whisper_desc">OpenAI Whisper (99 til). Inglizcha uchun yaxshi; ruscha GigaAM’dan yomonroq, oʻzbekcha juda yomon (uning uchun GigaAM Multilingual). Til quyida tanlanadi. GigaAM’dan 4–5 marta sekinroq.</string>
+    <string name="model_whisper_desc">OpenAI Whisper (99 til). Inglizcha uchun yaxshi; ruscha GigaAM’dan yomonroq, oʻzbekcha juda yomon (TinyASR UZ yoki GigaAM Multilingual tanlang). Til quyida tanlanadi. GigaAM’dan 4–5 marta sekinroq.</string>
     <string name="model_diar_title">Soʻzlovchilarni ajratish</string>
     <string name="model_diar_desc">pyannote-segmentation 3.0 + TitaNet ovoz izlari. Uchrashuv yozuvlari uchun: matn «1-soʻzlovchi», «2-soʻzlovchi»… deb belgilanadi.</string>
     <string name="dl_interrupted">yuklab olish uzildi</string>

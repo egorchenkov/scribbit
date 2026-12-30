@@ -81,16 +81,23 @@ class TranscriptionService : Service() {
         val spec = Models.byId(settings.modelId) ?: Models.asr.first()
         val mm = ModelManager(this)
         val diarize = settings.diarize && mm.isInstalled(Models.diarization)
+        // Keep one model and language throughout a batch, including the checkpoint key.
+        val language = when (spec.id) {
+            Models.TINY_UZ -> settings.uzbekMode.code
+            Models.TINY_RU -> "ru"
+            else -> settings.language
+        }
+        val speakers = settings.speakers
+        val key = "${spec.id}|$language|$diarize|$speakers"
         var done = 0
         var transcriber: Transcriber? = null
         try {
             while (!Jobs.cancelRequested) {
                 val job = Jobs.nextQueued() ?: break
                 Jobs.update(job.id) { it.copy(status = Status.RUNNING, progress = 0f, stage = getString(R.string.stage_loading_model)) }
-                val key = "${spec.id}|${settings.language}|$diarize|${settings.speakers}"
                 try {
                     if (!mm.isInstalled(spec)) error(getString(R.string.model_not_downloaded, spec.title(this)))
-                    val t = transcriber ?: Transcriber(this, spec, settings.language, diarize, settings.speakers)
+                    val t = transcriber ?: Transcriber(this, spec, language, diarize, speakers)
                         .also { transcriber = it }
                     lastProgressAt = 0L
                     var resume = Jobs.loadCheckpoint(job.id, key)

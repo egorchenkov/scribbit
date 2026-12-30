@@ -43,6 +43,10 @@ Ilova ichida HuggingFace dan yuklab olinadi; APK tarkibiga kirmaydi.
 
 - GigaAM Multilingual CTC — oʻzbekcha / ruscha / qozoqcha, MIT.
 - GigaAM v3 punct CTC — ruscha, Sber, MIT.
+- [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — Telegram’ning tinish belgilarini qoʻyadigan ixcham modellari (Apache 2.0).
+  Sozlamalarda **TinyASR UZ** (taxminan 35 MiB) modelini yuklab oling va tanlang. Lotin, kirill
+  yoki oʻzbekcha va ruscha aralash nutq (sinov) rejimini tanlash mumkin. **TinyASR RU**
+  (taxminan 34 MiB) aniq ruscha nutq uchun. Uzoqdan yozilgan ruscha nutq uchun GigaAM v3 tavsiya etiladi.
 - Whisper Small (int8) — OpenAI, MIT.
 - Soʻzlovchilarni ajratish: pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
 - Nutq detektori Silero VAD (MIT) — APK ichida.

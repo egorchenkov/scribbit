@@ -8,9 +8,9 @@ import com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig
 import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig
 import java.io.File
 
-enum class Engine { NEMO_CTC, WHISPER, DIARIZATION }
+enum class Engine { NEMO_CTC, WHISPER, TINY_ASR, DIARIZATION }
 
-data class ModelFile(val name: String, val url: String)
+data class ModelFile(val name: String, val url: String, val packed: TinyPackage? = null)
 
 data class ModelSpec(
     val id: String,
@@ -34,6 +34,15 @@ private const val HF = "https://huggingface.co"
 private const val GH = "https://github.com/k2-fsa/sherpa-onnx/releases/download"
 
 object Models {
+    const val TINY_UZ = "tinyasr_uz"
+    const val TINY_RU = "tinyasr_ru"
+
+    private fun tinyFiles(pack: String, weights: TinyPackage) = listOf(
+        ModelFile("model.tzf", "${TinyPackage.BASE}/$pack.tzf.gz", weights),
+        // The bundled sherpa VAD has a different ONNX layout. Use TinyASR's matching VAD.
+        ModelFile("silero_vad.onnx", "${TinyPackage.BASE}/silero_vad.onnx.gz", TinyPackage.VAD),
+    )
+
     val asr = listOf(
         ModelSpec(
             id = "gigaam_v3_ru",
@@ -66,6 +75,24 @@ object Models {
                 "version" to "1",
                 "is_giga_am" to "1",
             ),
+        ),
+        ModelSpec(
+            id = TINY_UZ,
+            shortName = "TinyASR UZ",
+            titleRes = R.string.model_tiny_uz_title,
+            descriptionRes = R.string.model_tiny_uz_desc,
+            sizeMb = 35,
+            engine = Engine.TINY_ASR,
+            files = tinyFiles("uz", TinyPackage.UZ),
+        ),
+        ModelSpec(
+            id = TINY_RU,
+            shortName = "TinyASR RU",
+            titleRes = R.string.model_tiny_ru_title,
+            descriptionRes = R.string.model_tiny_ru_desc,
+            sizeMb = 34,
+            engine = Engine.TINY_ASR,
+            files = tinyFiles("en-ru-uk", TinyPackage.RU),
         ),
         ModelSpec(
             id = "whisper_small",
@@ -221,7 +248,17 @@ class ModelManager(private val ctx: Context) {
         spec.files.forEach { f ->
             val file = file(spec, f.name)
             val part = File(file.path + PART)
-            if (part.exists()) {
+            if (f.packed != null) {
+                if (part.exists()) {
+                    try {
+                        f.packed.unpack(part, file)
+                    } catch (e: Exception) {
+                        throw IllegalStateException(ctx.getString(R.string.install_error), e)
+                    }
+                    part.delete()
+                }
+                require(file.length() == f.packed.size) { ctx.getString(R.string.file_missing, f.name) }
+            } else if (part.exists()) {
                 file.delete()
                 require(part.renameTo(file)) { ctx.getString(R.string.file_missing, f.name) }
             }
@@ -253,6 +290,7 @@ class ModelManager(private val ctx: Context) {
                 modelType = "whisper",
                 numThreads = threads,
             )
+            Engine.TINY_ASR -> error("TinyASR uses its own runtime")
             Engine.DIARIZATION -> error("not an ASR model")
         }
     }

@@ -663,6 +663,7 @@ class MainActivity : ComponentActivity() {
         val scope = rememberCoroutineScope()
         var selected by remember { mutableStateOf(settings.modelId) }
         var language by remember { mutableStateOf(settings.language) }
+        var uzbekMode by remember { mutableStateOf(settings.uzbekMode) }
         var diarize by remember { mutableStateOf(settings.diarize) }
         var speakers by remember { mutableIntStateOf(settings.speakers) }
         var timestamps by remember { mutableStateOf(settings.timestamps) }
@@ -691,8 +692,25 @@ class MainActivity : ComponentActivity() {
                         onSelect = { selected = spec.id; settings.modelId = spec.id },
                         onAction = { scope.launch(Dispatchers.IO) { modelAction(spec, st); tick++ } },
                     )
+                    if (spec.id == Models.TINY_UZ && selected == spec.id) {
+                        Column(Modifier.padding(start = 16.dp)) {
+                            Text(getString(R.string.tiny_uz_mode), style = MaterialTheme.typography.titleSmall)
+                            UzbekMode.entries.forEach { mode ->
+                                val label = when (mode) {
+                                    UzbekMode.LATIN -> R.string.tiny_latin
+                                    UzbekMode.CYRILLIC -> R.string.tiny_cyrillic
+                                    UzbekMode.MIXED -> R.string.tiny_mixed
+                                }
+                                FilterChip(
+                                    selected = uzbekMode == mode,
+                                    onClick = { uzbekMode = mode; settings.uzbekMode = mode },
+                                    label = { Text(getString(label)) },
+                                )
+                            }
+                        }
+                    }
                 }
-                item {
+                if (Models.byId(selected)?.engine == Engine.WHISPER) item {
                     Section(getString(R.string.section_language))
                     val langs = listOf("ru" to "Русский", "en" to "English", "uz" to "Oʻzbek", "" to getString(R.string.lang_auto))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

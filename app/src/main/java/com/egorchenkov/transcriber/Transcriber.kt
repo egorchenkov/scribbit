@@ -21,10 +21,18 @@ class Transcriber(
     private val mm = ModelManager(ctx)
     private val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
 
-    private val recognizer = OfflineRecognizer(
-        null,
-        OfflineRecognizerConfig(modelConfig = mm.asrConfig(spec, language, threads)),
-    )
+    private val recognizer: SegmentRecognizer = if (spec.engine == Engine.TINY_ASR) {
+        TinyRecognizer(
+            mm.file(spec, "model.tzf").absolutePath,
+            mm.file(spec, "silero_vad.onnx").absolutePath,
+            language, threads,
+        )
+    } else {
+        SherpaRecognizer(OfflineRecognizer(
+            null,
+            OfflineRecognizerConfig(modelConfig = mm.asrConfig(spec, language, threads)),
+        ))
+    }
 
     private val vad = Vad(ctx.assets, vadConfig("silero_vad.onnx", spec.maxChunkSec))
 
@@ -70,7 +78,7 @@ class Transcriber(
     }
 
     override fun close() {
-        recognizer.release()
+        recognizer.close()
         vad.release()
         diarizers.forEach { it.release() }
         embedder?.release()

@@ -3,6 +3,8 @@ package check
 import com.egorchenkov.transcriber.Checkpoint
 import com.egorchenkov.transcriber.Formatter
 import com.egorchenkov.transcriber.Pipeline
+import com.egorchenkov.transcriber.SherpaRecognizer
+import com.egorchenkov.transcriber.TinyRecognizer
 import com.egorchenkov.transcriber.Resampler
 import com.egorchenkov.transcriber.Transcript
 import com.egorchenkov.transcriber.diarParallel
@@ -22,10 +24,11 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Аргументы: <каталог моделей> <gigaam|gml|whisper[:lang]> <аудио> [diar[:N[:окно_с[:порог]]]]
+ * Аргументы: <каталог моделей> <gigaam|gml|whisper[:lang]|tiny:lang> <аудио> [diar[:N[:окно_с[:порог]]]]
  * Звук декодируется ffmpeg в 44.1 кГц — чтобы заодно проверить ресэмплер приложения.
  */
 fun main(args: Array<String>) {
+    if (args.firstOrNull() == "--check-tiny") return checkTiny(File(args[1]), File(args[2]), File(args[3]))
     val m = args[0]
     val (kind, lang) = args[1].split(":").let { it[0] to it.getOrElse(1) { "ru" } }
     val audio = args[2]
@@ -45,7 +48,10 @@ fun main(args: Array<String>) {
     }
     val maxChunk = if (kind.startsWith("whisper")) 25f else 20f
     val t0 = System.currentTimeMillis()
-    val recognizer = OfflineRecognizer(null, OfflineRecognizerConfig(modelConfig = model))
+    val recognizer = if (kind == "tiny") {
+        val pack = if (lang.startsWith("uz")) "uz" else "en-ru-uk"
+        TinyRecognizer("$m/$pack.tzf", "$m/tiny-vad.onnx", lang, 1)
+    } else SherpaRecognizer(OfflineRecognizer(null, OfflineRecognizerConfig(modelConfig = model)))
     val vad = Vad(null, vadConfig("$m/silero_vad.onnx", maxChunk))
     val par = System.getenv("DIAR_PAR")?.toIntOrNull() ?: diarParallel()
     val diarizers = if (diar) List(par) {
@@ -77,6 +83,7 @@ fun main(args: Array<String>) {
         val pct = (p * 10).toInt()
         if (pct != lastPct) { lastPct = pct; System.err.println("  $stage ${pct * 10}%") }
     }, { System.getenv("CANCEL_AFTER")?.toLongOrNull()?.let { System.currentTimeMillis() - t0 > it * 1000 } ?: false }, ckpt)
+    recognizer.close()
     val sec = (System.currentTimeMillis() - t0) / 1000.0
     // Разметка говорящих для подсчёта DER (tools/bench/der.py)
     System.getenv("RTTM_OUT")?.let { path ->

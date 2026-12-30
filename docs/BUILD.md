@@ -44,3 +44,38 @@ done
 RTTM_OUT=/tmp/hyp.rttm ./gradlew -p tools/jvm-check -q run --args="$M gigaam ES2004a.wav diar:0:300:0.5"
 ```
 Реальные записи пользователей для тестов **не используются и в репозиторий не попадают** (см. CLAUDE.md, «Приватность»).
+
+## TinyASR в Scribbit 1.1
+
+Готовый файл `app/src/main/jniLibs/arm64-v8a/libscribbit_tiny.so` входит в проект.
+Для обычной сборки APK Rust не нужен. Пересборка библиотеки из исходников требует
+Git с поддержкой partial clone, Rust с target `aarch64-linux-android` и Android NDK r27d.
+На хосте Linux x86-64 задайте `ANDROID_NDK_HOME` и выполните
+`tools/tinyasr/build.sh android`. Скрипт берёт только исходники заданной ревизии,
+проверяет лицензию, собирает статическую библиотеку Rust и связывает её с JNI.
+В этой версии на хосте Linux arm64 использованы Rust 1.97.1, Clang 18 для arm64 Android API 26,
+заголовки и библиотеки NDK r27d и LLD с выравниванием 16 КиБ. Вызывается файловый API v10
+с шириной поиска 4. Версии и лицензии указаны в `app/src/main/assets/TinyASR-NOTICE.txt`.
+
+### Проверка на Linux без Android
+
+Команда `JAVA_HOME=/путь/к/jdk17 tools/tinyasr/build.sh host` собирает вариант JNI для Linux.
+В `SHERPA_JNI` добавьте каталог этой библиотеки через двоеточие или положите её рядом с
+Linux JNI sherpa-onnx. За пределами репозитория в каталоге моделей подготовьте
+`uz.tzf.gz`, `en-ru-uk.tzf.gz` и `silero_vad.onnx.gz` из
+[закреплённой версии](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models).
+Последний файл сохраните как `tiny-vad.gz`. Для обычного запуска распакуйте их как
+`uz.tzf`, `en-ru-uk.tzf` и `tiny-vad.onnx`. Для общей нарезки по паузам нужен также
+`silero_vad.onnx` из assets. У этих двух детекторов разные форматы весов.
+
+```bash
+./gradlew -p tools/jvm-check -q run --args="--check-tiny $M $UZ_WAV $RU_WAV"
+./gradlew -p tools/jvm-check -q run --args="$M tiny:uz-Latn $UZ_WAV"
+./gradlew -p tools/jvm-check -q run --args="$M tiny:ru $RU_WAV"
+KILL_AFTER=1 ./gradlew -p tools/jvm-check -q run --args="$M tiny:uz-Latin-Russian $MIX_WAV diar:2:15"
+```
+
+Для теста нужны открытые записи FLEURS с чёткой речью на соответствующем языке.
+Проверяются распаковка, размер и SHA-256, повреждённые загрузки, тишина, повторная обработка
+и закрытие, русский режим и три режима узбекского. Для проверки продолжения сравните
+размеченный текст с запуском без `KILL_AFTER` на том же аудио длиннее 15 секунд.

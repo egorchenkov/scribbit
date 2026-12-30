@@ -40,6 +40,10 @@ Downloaded inside the app from HuggingFace; not bundled in the APK.
 
 - GigaAM v3 punct CTC — Russian, Sber, MIT.
 - GigaAM Multilingual CTC — Uzbek / Russian / Kazakh, MIT.
+- [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — optional compact packages with punctuation (Apache 2.0).
+  In Settings, download and select **TinyASR UZ** (about 35 MiB) for Uzbek Latin, Cyrillic or
+  experimental Uzbek + Russian. **TinyASR RU** (about 34 MiB) is for clear Russian speech.
+  For distant microphones we recommend GigaAM v3. The default models have not changed.
 - Whisper Small (int8) — OpenAI, MIT.
 - Speaker separation: pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
 - Voice activity detector Silero VAD (MIT) — bundled in the APK.
