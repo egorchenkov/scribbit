@@ -3,8 +3,8 @@
 [Русский](README.ru.md) · [Oʻzbekcha](README.uz.md) · [Website](https://egorchenkov.github.io/scribbit/)
 
 Scribbit turns a meeting recording, a Telegram voice message or any audio file into text
-**right on your phone**. Internet is needed once, to download a model; after that nothing
-leaves the device. Free and open source (MIT).
+**right on your phone**. Download a model and transcribe offline. Your audio and transcripts stay
+on the device unless you choose to share them. Free and open source (MIT).
 
 ## Features
 - **Russian** (GigaAM v3 — with punctuation), **Uzbek / Kazakh** (GigaAM Multilingual),
@@ -33,23 +33,33 @@ What works:
 2. Gear icon → download a speech model and, for meetings, “Speaker separation”.
 3. “● Record”, “Choose files” or “Share” → “Transcribe”.
 
-For automatic updates add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
+For automatic **app** updates add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
 
 ## Models
-Downloaded inside the app from HuggingFace; not bundled in the APK.
+Choose from five speech models and an optional speaker separation package. The sizes below are
+download sizes, rounded up to the nearest MiB.
 
-- GigaAM v3 punct CTC — Russian, Sber, MIT.
-- GigaAM Multilingual CTC — Uzbek / Russian / Kazakh, MIT.
+- GigaAM v3 punct CTC (215 MiB) — Russian, Sber, MIT.
+- GigaAM Multilingual CTC (215 MiB) — Uzbek / Russian / Kazakh, MIT.
 - [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — optional compact packages with punctuation (Apache 2.0).
   In Settings, download and select **TinyASR UZ** (about 35 MiB) for Uzbek Latin, Cyrillic or
   experimental Uzbek + Russian. **TinyASR RU** (about 34 MiB) is for clear Russian speech.
   For distant microphones we recommend GigaAM v3. The default models have not changed.
-- Whisper Small (int8) — OpenAI, MIT.
-- Speaker separation: pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
+- Whisper Small (int8, 359 MiB) — OpenAI, MIT.
+- Speaker separation (40 MiB) — pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
 - Voice activity detector Silero VAD (MIT) — bundled in the APK.
 
 Why these models — `docs/research-models.md`; comparison with other apps — `docs/competitors.md`;
 speaker-separation quality and speed — `docs/benchmark.md`; background work on Huawei/Xiaomi/… — `docs/background.md`.
+
+## Model updates
+Starting with Scribbit 1.2.0, you can update compatible models without installing another APK.
+The APK includes a signed catalog. By default, Scribbit checks GitHub for a newer catalog once a
+week. In **Settings → Model updates**, you can turn off weekly checks or tap **Check now**.
+
+Tap **Update** on a model to download its new files. Scribbit verifies their checksums
+before switching versions. It keeps one previous version of each updated package so you can
+switch back offline.
 
 ## Build
 `./gradlew assembleRelease` (JDK 17, Android SDK 35). Details, running the core on a server without
@@ -57,9 +67,10 @@ a phone and the quality bench — `docs/BUILD.md`. Engine — [sherpa-onnx](http
 (Apache-2.0), prebuilt `jniLibs/arm64-v8a`.
 
 ## Privacy
-The app sends neither audio nor text anywhere and contains no analytics. The network is used only
-to download models when you press the button. The optional “background log” contains timestamps and
-system state only, never the content of recordings.
+Scribbit transcribes on the phone and includes no analytics. It uses the internet for catalog
+checks on GitHub and for model downloads from Hugging Face and GitHub that you start yourself.
+Neither request includes audio or transcripts. The local background log records timing and
+diagnostic information.
 
 ## License
 MIT — see `LICENSE`. Models are distributed under their own licenses (listed above).

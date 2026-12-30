@@ -13,10 +13,11 @@
   header { background:var(--bg); color:#fff; padding:56px 20px 44px; text-align:center; }
   header img { width:112px; height:112px; border-radius:26px; box-shadow:0 8px 30px rgba(0,0,0,.25); }
   h1 { margin:18px 0 6px; font-size:40px; letter-spacing:-.5px }
-  .tag { font-size:20px; opacity:.92; margin:0 auto 26px; max-width:600px }
+  .tag { font-size:20px; margin:0 auto 26px; max-width:600px }
   .btn { display:inline-block; background:#fff; color:var(--bg); font-weight:700; padding:14px 26px; border-radius:12px; text-decoration:none; font-size:18px }
   .btn:hover { background:#e8f4f5 }
-  .sub { font-size:14px; opacity:.85; margin-top:10px }
+  .sub { font-size:14px; margin-top:10px }
+  header :focus-visible { outline:3px solid white; outline-offset:3px }
   .lang { position:absolute; top:14px; right:16px; font-size:14px }
   .lang button { background:transparent; border:1px solid rgba(255,255,255,.6); color:#fff; border-radius:8px; padding:4px 10px; margin-left:4px; cursor:pointer }
   .lang button.on { background:#fff; color:var(--bg) }
@@ -41,9 +42,9 @@
   <img src="icon.svg" alt="Scribbit">
   <h1>Scribbit</h1>
   <p class="tag">
-    <span data-l="en">Offline speech-to-text for Android. Russian, English, Uzbek. Speaker separation. Nothing leaves your phone.</span>
-    <span data-l="ru">Офлайн-расшифровка аудио на Android. Русский, английский, узбекский. Разделение говорящих. Звук не покидает телефон.</span>
-    <span data-l="uz">Android uchun oflayn nutqni matnga aylantirish. Oʻzbekcha, ruscha, inglizcha. Soʻzlovchilarni ajratish. Hech narsa telefondan chiqmaydi.</span>
+    <span data-l="en">Offline speech-to-text for Android. Russian, English, Uzbek. Speaker separation. Audio and text stay on your phone.</span>
+    <span data-l="ru">Офлайн-расшифровка аудио на Android. Русский, английский, узбекский. Разделение говорящих. Звук и текст остаются на телефоне.</span>
+    <span data-l="uz">Android uchun oflayn nutqni matnga aylantirish. Oʻzbekcha, ruscha, inglizcha. Soʻzlovchilarni ajratish. Audio va matn telefonda qoladi.</span>
   </p>
   <a class="btn" href="https://github.com/egorchenkov/scribbit/releases/latest">
     <span data-l="en">Download APK</span><span data-l="ru">Скачать APK</span><span data-l="uz">APK yuklab olish</span>
@@ -61,17 +62,20 @@
       <div class="card"><h3>Choose a speech model</h3><p>TinyASR UZ writes Uzbek in Latin or Cyrillic. For Russian, try GigaAM v3 or the smaller TinyASR RU. GigaAM Multilingual covers Uzbek, Russian and Kazakh. Whisper Small supports English and about 100 other languages.</p></div>
       <div class="card"><h3>Who said what</h3><p>Speaker separation for meetings and calls: “Speaker 1: …”. Set the number of participants or leave it on auto.</p></div>
       <div class="card"><h3>Hours-long recordings</h3><p>Processed in 5-minute parts; memory does not grow with length. If the system kills the app, it resumes from the last finished part.</p></div>
-      <div class="card"><h3>Private by design</h3><p>Models are downloaded once. After that the app never touches the network — no cloud, no analytics.</p></div>
+      <div class="card"><h3>Private by design</h3><p>Speech recognition works offline. Only catalog checks and model downloads use the internet. Scribbit sends no audio or transcripts and collects no analytics.</p></div>
       <div class="card"><h3>Fits your workflow</h3><p>“Share” a voice message from Telegram or any file; record in the background; pick several files at once.</p></div>
       <div class="card"><h3>Text the way you need it</h3><p>Copy, share to a messenger or an LLM, save as .txt. Timestamps optional.</p></div>
     </div>
     <h2>Getting started</h2>
     <ol>
       <li>Download the APK from <a href="https://github.com/egorchenkov/scribbit/releases/latest">Releases</a> and open it on the phone; allow installation from this source.</li>
-      <li>Tap the gear and download a model. Downloads range from 34 MiB for TinyASR RU and 35 MiB for TinyASR UZ to 360 MiB for Whisper Small. For meetings, add “Speaker separation” (40 MiB).</li>
+      <li>Tap the gear and download one of five speech models. TinyASR RU is 34&nbsp;MiB, TinyASR UZ 35&nbsp;MiB, each GigaAM model 215&nbsp;MiB and Whisper Small 359&nbsp;MiB. For meetings, add “Speaker separation” (40&nbsp;MiB).</li>
       <li>Record, choose files, or share audio into Scribbit — then “Transcribe”.</li>
     </ol>
-    <p>Updates: add the repository to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Phones with aggressive battery managers (Huawei, Xiaomi, …) need a one-time setting — the app shows a checklist.</p>
+    <p>To update the app, add the repository to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Phones with aggressive battery managers (Huawei, Xiaomi, …) need a one-time setting — the app shows a checklist.</p>
+    <h2>Model updates</h2>
+    <p>From version 1.2.0, you can update compatible models without installing another APK. Scribbit includes a signed catalog and checks GitHub for updates once a week by default. In <strong>Settings → Model updates</strong>, turn off weekly checks or tap <strong>Check now</strong>.</p>
+    <p>Downloads only start when you tap <strong>Download</strong> or <strong>Update</strong>. Scribbit verifies the files and keeps one previous version of each updated package. You can restore it offline.</p>
   </div>
 
   <div data-l="ru">
@@ -79,17 +83,20 @@
       <div class="card"><h3>Какую модель выбрать</h3><p>TinyASR UZ пишет по-узбекски латиницей или кириллицей. Для русского есть GigaAM v3 и компактная TinyASR RU. GigaAM Multilingual понимает узбекский, русский и казахский. Whisper Small поддерживает английский и ещё около 100 языков.</p></div>
       <div class="card"><h3>Кто что сказал</h3><p>Разделение говорящих для совещаний и созвонов: «Спикер 1: …». Укажите число участников или оставьте «авто».</p></div>
       <div class="card"><h3>Многочасовые записи</h3><p>Обрабатываются частями по 5 минут; память не растёт с длиной. Если система убьёт приложение, работа продолжится с последней готовой части.</p></div>
-      <div class="card"><h3>Приватность по умолчанию</h3><p>Модели скачиваются один раз. Дальше приложение не выходит в сеть — ни облака, ни аналитики.</p></div>
+      <div class="card"><h3>Приватность по умолчанию</h3><p>Распознавание работает офлайн. Интернет нужен для проверки каталога и загрузки моделей. Scribbit не отправляет звук и текст в сеть и не собирает аналитику.</p></div>
       <div class="card"><h3>Встраивается в привычки</h3><p>«Поделиться» голосовым из Telegram или любым файлом; запись в фоне; несколько файлов разом.</p></div>
       <div class="card"><h3>Текст — как удобно</h3><p>Скопировать, отправить в мессенджер или LLM, сохранить .txt. Таймкоды по желанию.</p></div>
     </div>
     <h2>Как начать</h2>
     <ol>
       <li>Скачайте APK со страницы <a href="https://github.com/egorchenkov/scribbit/releases/latest">Releases</a> и откройте на телефоне; разрешите установку из этого источника.</li>
-      <li>Нажмите на шестерёнку и скачайте модель. Размер загрузки — от 34 МиБ для TinyASR RU и 35 МиБ для TinyASR UZ до 360 МиБ для Whisper Small. Для совещаний добавьте «Разделение говорящих» (40 МиБ).</li>
+      <li>Нажмите на шестерёнку и скачайте одну из пяти моделей. Размер загрузки для TinyASR RU — 34&nbsp;МиБ, для TinyASR UZ — 35&nbsp;МиБ, для каждой из двух GigaAM — 215&nbsp;МиБ, для Whisper Small — 359&nbsp;МиБ. Для совещаний добавьте «Разделение говорящих» (40&nbsp;МиБ).</li>
       <li>Запишите, выберите файлы или поделитесь аудио в Scribbit — затем «Транскрибировать».</li>
     </ol>
-    <p>Обновления: добавьте репозиторий в <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Телефонам с жёстким менеджером батареи (Huawei, Xiaomi, …) нужна разовая настройка — приложение показывает список шагов.</p>
+    <p>Для обновления приложения добавьте репозиторий в <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Телефонам с жёстким менеджером батареи (Huawei, Xiaomi, …) нужна разовая настройка — приложение показывает список шагов.</p>
+    <h2>Обновления моделей</h2>
+    <p>С версии 1.2.0 совместимые модели можно обновлять без установки нового APK. В Scribbit встроен подписанный каталог. По умолчанию приложение раз в неделю проверяет его обновления на GitHub. В разделе <strong>«Настройки → Обновления моделей»</strong> можно отключить эту проверку или нажать <strong>«Проверить»</strong>.</p>
+    <p>Загрузка начинается только по нажатию <strong>«Скачать»</strong> или <strong>«Обновить»</strong>. Scribbit проверяет файлы и сохраняет одну предыдущую версию каждого обновлённого пакета. Вернуться к ней можно без интернета.</p>
   </div>
 
   <div data-l="uz">
@@ -97,17 +104,20 @@
       <div class="card"><h3>Modelni tanlang</h3><p>TinyASR UZ oʻzbekcha matnni lotin yoki kirill yozuvida beradi. Rus tili uchun GigaAM v3 yoki ixcham TinyASR RU ni tanlang. GigaAM Multilingual oʻzbek, rus va qozoq tillarini, Whisper Small esa ingliz va yana 100 ga yaqin tilni qoʻllab-quvvatlaydi.</p></div>
       <div class="card"><h3>Kim nima dedi</h3><p>Uchrashuv va qoʻngʻiroqlar uchun soʻzlovchilarni ajratish: «1-soʻzlovchi: …». Ishtirokchilar sonini koʻrsating yoki «avto» qoldiring.</p></div>
       <div class="card"><h3>Koʻp soatli yozuvlar</h3><p>5 daqiqalik qismlarda ishlanadi; xotira uzunlik bilan oʻsmaydi. Tizim ilovani toʻxtatsa, ish oxirgi tayyor qismdan davom etadi.</p></div>
-      <div class="card"><h3>Maxfiylik asosida</h3><p>Modellar bir marta yuklab olinadi. Keyin ilova tarmoqqa chiqmaydi — bulut ham, analitika ham yoʻq.</p></div>
+      <div class="card"><h3>Maxfiylik</h3><p>Nutqni tanish oflayn ishlaydi. Internet katalogni tekshirish va modellarni yuklab olish uchun kerak. Scribbit audio va matnni yubormaydi, tahlil uchun maʼlumot yigʻmaydi.</p></div>
       <div class="card"><h3>Odatlaringizga mos</h3><p>Telegram ovozli xabarini yoki istalgan faylni «Ulashish»; fonda yozib olish; bir nechta faylni birga.</p></div>
       <div class="card"><h3>Matn — qulay shaklda</h3><p>Nusxalash, messenjer yoki LLM ga yuborish, .txt saqlash. Vaqt belgilari ixtiyoriy.</p></div>
     </div>
     <h2>Boshlash</h2>
     <ol>
       <li><a href="https://github.com/egorchenkov/scribbit/releases/latest">Releases</a> sahifasidan APK ni yuklab oling va telefonda oching; shu manbadan oʻrnatishga ruxsat bering.</li>
-      <li>Sozlamalardan modelni yuklab oling. Yuklab olish hajmi TinyASR RU uchun 34 MiB, TinyASR UZ uchun 35 MiB, Whisper Small uchun 360 MiB. Uchrashuvlar uchun «Soʻzlovchilarni ajratish»ni (40 MiB) ham yuklab oling.</li>
+      <li>Sozlamalardan beshta modeldan birini yuklab oling. Yuklab olish hajmi TinyASR RU uchun 34&nbsp;MiB, TinyASR UZ uchun 35&nbsp;MiB, har bir GigaAM modeli uchun 215&nbsp;MiB, Whisper Small uchun 359&nbsp;MiB. Uchrashuvlar uchun «Soʻzlovchilarni ajratish»ni (40&nbsp;MiB) ham yuklab oling.</li>
       <li>Yozib oling, fayllarni tanlang yoki audioni Scribbit ga ulashing — soʻng «Transkripsiya».</li>
     </ol>
-    <p>Yangilanishlar: repozitoriyni <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> ga qoʻshing. Qattiq batareya menejeri boʻlgan telefonlarda (Huawei, Xiaomi, …) bir martalik sozlash kerak — ilova qadamlar roʻyxatini koʻrsatadi.</p>
+    <p>Ilovani yangilash uchun repozitoriyni <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> ga qoʻshing. Qattiq batareya menejeri boʻlgan telefonlarda (Huawei, Xiaomi, …) bir martalik sozlash kerak — ilova qadamlar roʻyxatini koʻrsatadi.</p>
+    <h2>Model yangilanishlari</h2>
+    <p>1.2.0 versiyasidan boshlab mos modellarni yangi APK oʻrnatmasdan yangilash mumkin. Scribbit tarkibida raqamli imzo bilan tasdiqlangan katalog bor. Odatda ilova haftada bir marta GitHubʼda katalog yangilanganini tekshiradi. <strong>«Sozlamalar → Model yangilanishlari»</strong> boʻlimida bu tekshiruvni oʻchirishingiz yoki <strong>«Tekshirish»</strong> tugmasini bosishingiz mumkin.</p>
+    <p>Yuklab olish faqat <strong>«Yuklab olish»</strong> yoki <strong>«Yangilash»</strong> tugmasini bosganingizda boshlanadi. Scribbit fayllarni tekshiradi va har bir yangilangan paketning bitta oldingi versiyasini saqlaydi. Unga internetsiz qaytish mumkin.</p>
   </div>
 </main>
 
@@ -120,7 +130,10 @@
 <script>
   function setLang(l) {
     document.querySelectorAll('[data-l]').forEach(e => e.classList.toggle('on', e.dataset.l === l));
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+    document.querySelectorAll('.lang button').forEach(b => {
+      b.classList.toggle('on', b.dataset.set === l);
+      b.setAttribute('aria-pressed', String(b.dataset.set === l));
+    });
     document.documentElement.lang = l;
     try { localStorage.setItem('lang', l); } catch (e) {}
   }

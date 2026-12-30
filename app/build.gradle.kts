@@ -20,8 +20,8 @@ android {
         applicationId = "com.egorchenkov.transcriber"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.1.0"
+        versionCode = 18
+        versionName = "1.2.0"
         ndk { abiFilters += "arm64-v8a" }
         // Только наши языки: без ~85 локалей из библиотек AndroidX
         resourceConfigurations += setOf("en", "ru", "uz")
@@ -55,7 +55,7 @@ android {
         // только у лямбд-классов, а не у invokedynamic-лямбд Kotlin 2 (иначе NoSuchMethodError)
         freeCompilerArgs += "-Xlambdas=class"
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     // Сжатые .so: APK ~15 МБ вместо 36 — помещается в лимит Telegram (20 МБ)
     packaging { jniLibs { useLegacyPackaging = true } }
 }

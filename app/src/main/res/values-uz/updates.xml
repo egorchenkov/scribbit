@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_title">Model yangilanishlari</string>
+    <string name="catalog_settings_updates">Sozlamalar, modellar uchun %1$d ta yangilanish bor</string>
+    <string name="catalog_check">Tekshirish</string>
+    <string name="catalog_checking">Tekshirilmoqda…</string>
+    <string name="catalog_count">%1$d ta yangilanish bor</string>
+    <string name="catalog_no_updates">Yangilanishlar yoʻq</string>
+    <string name="catalog_bundled">Ilovadagi katalog ishlatilmoqda</string>
+    <string name="catalog_last_check">Oxirgi tekshiruv · %1$s</string>
+    <string name="catalog_failed">Yangilanishlarni tekshirib boʻlmadi. Oʻrnatilgan modellar oflayn ishlaydi.</string>
+    <string name="catalog_app_needed">Yangi katalogdan foydalanish uchun Scribbit ilovasini yangilang.</string>
+    <string name="catalog_weekly">Haftada bir marta tekshirish</string>
+    <string name="catalog_hint">Android tekshiruvni kechiktirishi mumkin. Tekshiruvda GitHub’dan faqat katalog yuklanadi. Qaysi modellarni yuklab olishni oʻzingiz tanlaysiz. Nutq oflayn taniladi.</string>
+
+    <string name="model_installed_version">Oʻrnatilgan · %1$s</string>
+    <string name="model_unknown_version">Oʻrnatilgan · versiyasi nomaʼlum</string>
+    <string name="model_available">Mavjud · %1$s</string>
+    <string name="model_cached">Bu versiya telefonda saqlangan. Uni qayta yuklash shart emas.</string>
+    <string name="model_waiting">Nutqni tanish tugagach oʻrnatiladi…</string>
+    <string name="model_verifying">Tekshirilmoqda va oʻrnatilmoqda…</string>
+    <string name="model_update">Yangilash (%1$d MB)</string>
+    <string name="model_restore_date">%1$s versiyasiga qaytish</string>
+    <string name="model_restore">Oldingi versiyaga qaytish</string>
+    <string name="model_in_use">Nutqni tanish tugagach, versiyani almashtirish yoki modelni oʻchirish mumkin.</string>
+    <string name="model_delete_one">Model telefondan oʻchirilsinmi? Transkripsiyalar saqlanadi.</string>
+    <string name="model_delete_both">Modelning joriy va zaxira versiyalari oʻchirilsinmi? Transkripsiyalar saqlanadi.</string>
+    <string name="model_confirm_restore">Saqlangan versiyaga oʻtilsinmi? Joriy versiyaga internetsiz qaytish mumkin.</string>
+    <string name="model_replace">Yangilashdan keyin joriy versiya eski zaxira nusxasi oʻrniga saqlanadi. Davom etilsinmi?</string>
+    <string name="model_no_space">Modelni yuklab olish va oʻrnatish uchun joy boʻshating.</string>
+    <string name="model_change_failed">Modelni almashtirish yoki oʻchirish imkoni boʻlmadi. Saqlangan fayllarni tekshirib, qayta urinib koʻring.</string>
+</resources>

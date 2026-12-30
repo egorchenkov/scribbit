@@ -39,7 +39,6 @@ data class TinyPackage(val size: Long, val sha256: String) {
     }
 
     companion object {
-        const val BASE = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models"
         val UZ = TinyPackage(39151265, "1d792a998e99f902e9fb5222efcbf9c0672bcd933f7b547f796dc5e29586058a")
         val RU = TinyPackage(38257705, "78ab8bfdf294829dcc804ec9403283bb9ce4e69483ea59812c49ea5934b7ee69")
         val VAD = TinyPackage(2204103, "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31")

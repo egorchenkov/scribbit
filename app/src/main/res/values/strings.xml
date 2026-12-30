@@ -14,7 +14,7 @@
     <string name="speakers_count">" · speakers: %1$d"</string>
     <string name="auto">auto</string>
     <string name="model_missing_title">Speech model not downloaded</string>
-    <string name="model_missing_text">Download it once (internet needed); after that everything works offline.</string>
+    <string name="model_missing_text">Download the model once to transcribe offline.</string>
     <string name="open_settings">Open settings</string>
     <string name="record">● Record</string>
     <string name="stop_rec">■ Stop  %1$s</string>
@@ -94,7 +94,7 @@
     <string name="section_bg">Background work</string>
     <string name="section_text">Text</string>
     <string name="timestamps">Timestamps [mm:ss]</string>
-    <string name="about">Everything is recognized on the phone; audio never leaves the device. Internet is needed only to download models.\nVersion %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
+    <string name="about">Audio stays on your phone. Scribbit uses the internet to check the catalog and download models.\nVersion %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Downloading %1$d%% of %2$d MB</string>
     <string name="installed">✓ Downloaded · %1$d MB</string>
     <string name="error_colon">Error: %1$s</string>

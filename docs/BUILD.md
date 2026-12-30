@@ -3,8 +3,8 @@
 Окружение (ставилось 29.09.2026):
 - `openjdk-17-jdk-headless` (apt), Android SDK в `~/android-sdk` (platform 35, build-tools 35).
 - aapt2 от Google есть только под x86_64, поэтому в `~/.gradle/gradle.properties`:
-  `android.aapt2FromMavenOverride=/home/ubuntu/android-sdk/arm64-tools/build-tools/aapt2`
-  (статическая aarch64-сборка из github.com/lzhiyong/android-sdk-tools 35.0.2).
+  `android.aapt2FromMavenOverride=/absolute/path/to/android-sdk/arm64-tools/build-tools/aapt2`
+  (укажите свой абсолютный путь, статическая aarch64-сборка из github.com/lzhiyong/android-sdk-tools 35.0.2).
 - Кэш: `~/dev/.cache/` — gradle, sherpa-onnx (jniLibs, kotlin-api, linux-aarch64 JNI, тестовые модели).
 
 Сборка:
@@ -79,3 +79,7 @@ KILL_AFTER=1 ./gradlew -p tools/jvm-check -q run --args="$M tiny:uz-Latin-Russia
 Проверяются распаковка, размер и SHA-256, повреждённые загрузки, тишина, повторная обработка
 и закрытие, русский режим и три режима узбекского. Для проверки продолжения сравните
 размеченный текст с запуском без `KILL_AFTER` на том же аудио длиннее 15 секунд.
+
+## Каталог моделей с версии 1.2
+
+[Подпись, выпуск пакета, проверки на JVM и Android](model-updates.md).

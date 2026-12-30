@@ -67,7 +67,7 @@ class TranscriptionService : Service() {
             Settings(this).interrupted = true
             Jobs.cancelRequested = false
             holdWakeLock()
-            scope.launch { runQueue() }
+            scope.launch { ModelUse.during { runQueue() } }
         }
         // Если систему убьёт процесс, она перезапустит сервис, и очередь продолжится с точки продолжения
         return START_STICKY
@@ -88,7 +88,8 @@ class TranscriptionService : Service() {
             else -> settings.language
         }
         val speakers = settings.speakers
-        val key = "${spec.id}|$language|$diarize|$speakers"
+        val key = "${spec.id}|$language|$diarize|$speakers" + mm.checkpoint(spec) +
+            if (diarize) mm.checkpoint(Models.diarization) else ""
         var done = 0
         var transcriber: Transcriber? = null
         try {

@@ -13,7 +13,7 @@
     <string name="speakers_count">" · soʻzlovchilar: %1$d"</string>
     <string name="auto">avto</string>
     <string name="model_missing_title">Nutq modeli yuklab olinmagan</string>
-    <string name="model_missing_text">Uni bir marta yuklab oling (internet kerak), keyin hammasi oflayn ishlaydi.</string>
+    <string name="model_missing_text">Nutqni oflayn tanish uchun modelni bir marta yuklab oling.</string>
     <string name="open_settings">Sozlamalarni ochish</string>
     <string name="record">● Yozish</string>
     <string name="stop_rec">■ Toʻxtatish  %1$s</string>
@@ -89,7 +89,7 @@
     <string name="section_bg">Fonda ishlash</string>
     <string name="section_text">Matn</string>
     <string name="timestamps">Vaqt belgilari [dd:ss]</string>
-    <string name="about">Hammasi telefonda taniladi, audio hech qayerga yuborilmaydi. Internet faqat modellarni yuklab olish uchun kerak.\nVersiya %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
+    <string name="about">Audio telefoningizda qoladi. Katalogni tekshirish va modellarni yuklab olish uchun internet kerak.\nVersiya %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Yuklanmoqda %1$d%% / %2$d MB</string>
     <string name="installed">✓ Yuklab olingan · %1$d MB</string>
     <string name="error_colon">Xato: %1$s</string>

@@ -28,6 +28,7 @@ import java.nio.ByteOrder
  * Звук декодируется ffmpeg в 44.1 кГц — чтобы заодно проверить ресэмплер приложения.
  */
 fun main(args: Array<String>) {
+    if (args.firstOrNull() == "--check-models") return checkModels(File(args[1]), args.getOrNull(2))
     if (args.firstOrNull() == "--check-tiny") return checkTiny(File(args[1]), File(args[2]), File(args[3]))
     val m = args[0]
     val (kind, lang) = args[1].split(":").let { it[0] to it.getOrElse(1) { "ru" } }

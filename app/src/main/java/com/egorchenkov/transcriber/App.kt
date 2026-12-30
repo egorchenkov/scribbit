@@ -7,6 +7,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import kotlinx.coroutines.launch
 
 class App : Application() {
     override fun onCreate() {
@@ -14,6 +15,9 @@ class App : Application() {
         applyLocale()
         Jobs.init(this)
         BgLog.init(this)
+        CatalogUpdates.scope.launch {
+            CatalogUpdates.get(this@App).schedule()
+        }
         // Имена каналов пересоздаются при каждом старте — так они следуют за языком системы
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CH_WORK, getString(R.string.channel_work), NotificationManager.IMPORTANCE_LOW))

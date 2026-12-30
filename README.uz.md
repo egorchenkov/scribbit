@@ -5,8 +5,8 @@
 *Tarjima qoralama; xatolarni Issues orqali xabar qiling.*
 
 Scribbit uchrashuv yozuvini, Telegram ovozli xabarini yoki istalgan audio faylni **toʻgʻridan-toʻgʻri
-telefonda** matnga aylantiradi. Internet faqat bir marta — modelni yuklab olish uchun kerak; keyin
-hech narsa qurilmadan chiqmaydi. Bepul, ochiq kodli (MIT).
+telefonda** matnga aylantiradi. Modelni yuklab olgach, internetsiz ishlashingiz mumkin.
+Audio va matnni oʻzingiz ulashmaguningizcha ular telefonda qoladi. Bepul, ochiq kodli (MIT).
 
 ## Imkoniyatlar
 - **Oʻzbekcha / qozoqcha** (GigaAM Multilingual), **ruscha** (GigaAM v3 — tinish belgilari bilan),
@@ -36,24 +36,36 @@ Nima ishlaydi:
 2. Sozlamalar (tishli belgi) → nutq modelini, uchrashuvlar uchun esa «Soʻzlovchilarni ajratish»ni yuklab oling.
 3. «● Yozish», «Fayllarni tanlash» yoki «Ulashish» → «Transkripsiya».
 
-Yangilanishlar uchun bu repozitoriyni [Obtainium](https://github.com/ImranR98/Obtainium) ga qoʻshing.
+**Ilovani** avtomatik yangilash uchun bu repozitoriyni [Obtainium](https://github.com/ImranR98/Obtainium) ga qoʻshing.
 
 ## Modellar
-Ilova ichida HuggingFace dan yuklab olinadi; APK tarkibiga kirmaydi.
+Nutqni tanish uchun beshta model va soʻzlovchilarni ajratish uchun alohida paket mavjud.
+Yuklab olish hajmi butun MiB gacha yuqoriga yaxlitlangan.
 
-- GigaAM Multilingual CTC — oʻzbekcha / ruscha / qozoqcha, MIT.
-- GigaAM v3 punct CTC — ruscha, Sber, MIT.
+- GigaAM Multilingual CTC (215 MiB) — oʻzbekcha / ruscha / qozoqcha, MIT.
+- GigaAM v3 punct CTC (215 MiB) — ruscha, Sber, MIT.
 - [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) — Telegram’ning tinish belgilarini qoʻyadigan ixcham modellari (Apache 2.0).
   Sozlamalarda **TinyASR UZ** (taxminan 35 MiB) modelini yuklab oling va tanlang. Lotin, kirill
   yoki oʻzbekcha va ruscha aralash nutq (sinov) rejimini tanlash mumkin. **TinyASR RU**
   (taxminan 34 MiB) aniq ruscha nutq uchun. Uzoqdan yozilgan ruscha nutq uchun GigaAM v3 tavsiya etiladi.
-- Whisper Small (int8) — OpenAI, MIT.
-- Soʻzlovchilarni ajratish: pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
+- Whisper Small (int8, 359 MiB) — OpenAI, MIT.
+- Soʻzlovchilarni ajratish (40 MiB) — pyannote segmentation-3.0 (MIT) + NVIDIA TitaNet-small (CC BY 4.0).
 - Nutq detektori Silero VAD (MIT) — APK ichida.
 
+## Modellarni yangilash
+Scribbit 1.2.0 dan boshlab mos modellarni yangi APK oʻrnatmasdan yangilash mumkin.
+APK tarkibida raqamli imzo bilan tasdiqlangan katalog bor. Odatda Scribbit haftada bir marta
+GitHubʼda katalogning yangi versiyasi borligini tekshiradi. **«Sozlamalar → Model yangilanishlari»**
+boʻlimida avtomatik tekshiruvni oʻchirishingiz yoki **«Tekshirish»** tugmasini bosishingiz mumkin.
+
+Modelning yangi versiyasini yuklab olish uchun **«Yangilash»** tugmasini bosing.
+Scribbit yangi versiyaga oʻtishdan oldin fayllarning nazorat summalarini tekshiradi.
+Har bir yangilangan paketning bitta oldingi versiyasi saqlanadi. Unga internetsiz qaytish mumkin.
+
 ## Maxfiylik
-Ilova audio va matnni hech qayerga yubormaydi, analitika yoʻq. Tarmoq faqat tugma bosilganda
-modellarni yuklab olish uchun ishlatiladi.
+Scribbit nutqni telefonda taniydi va tahlil uchun maʼlumot yigʻmaydi. Internet GitHubʼdagi
+katalogni tekshirish va siz tanlagan modellarni Hugging Face hamda GitHubʼdan yuklab olish
+uchun kerak. Bunda ilova audio va matnni yubormaydi.
 
 ## Litsenziya
 MIT — `LICENSE` ga qarang. Modellar oʻz litsenziyalari bilan tarqatiladi (yuqoridagi roʻyxat).

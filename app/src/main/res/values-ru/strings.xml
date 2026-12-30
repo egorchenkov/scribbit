@@ -12,7 +12,7 @@
     <string name="speakers_count">" · говорящих: %1$d"</string>
     <string name="auto">авто</string>
     <string name="model_missing_title">Модель распознавания не скачана</string>
-    <string name="model_missing_text">Скачайте её один раз (нужен интернет), дальше всё работает офлайн.</string>
+    <string name="model_missing_text">Скачайте модель один раз, чтобы распознавать речь без интернета.</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="record">● Запись</string>
     <string name="stop_rec">■ Стоп  %1$s</string>
@@ -88,7 +88,7 @@
     <string name="section_bg">Работа в фоне</string>
     <string name="section_text">Текст</string>
     <string name="timestamps">Метки времени [мм:сс]</string>
-    <string name="about">Всё распознаётся на телефоне, аудио никуда не отправляется. Интернет нужен только для скачивания моделей.\nВерсия %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
+    <string name="about">Аудио остаётся на телефоне. Интернет нужен для проверки каталога и загрузки моделей.\nВерсия %1$s · sherpa-onnx 1.13.8 + TinyASR</string>
     <string name="downloading">Загрузка %1$d%% из %2$d МБ</string>
     <string name="installed">✓ Скачана · %1$d МБ</string>
     <string name="error_colon">Ошибка: %1$s</string>

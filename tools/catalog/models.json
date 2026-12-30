@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "sequence": 1,
+  "minApp": 18,
+  "models": {
+    "gigaam_v3_ru": {
+      "date": "2025-12-16",
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/model.int8.onnx",
+          "size": 224893661,
+          "sha256": "d5fea8df94263c285e54b21e5774b707c707192d3bdbeffd7b1eb07fb6743b35",
+          "bytes": 224893661
+        },
+        {
+          "name": "tokens.txt",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/tokens.txt",
+          "size": 2007,
+          "sha256": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd",
+          "bytes": 2007
+        }
+      ],
+      "contract": "nemo-ctc-v3",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    },
+    "gigaam_multi": {
+      "date": "2026-07-14",
+      "files": [
+        {
+          "name": "model.int8.onnx",
+          "url": "https://huggingface.co/istupakov/gigaam-multilingual-ctc-onnx/resolve/4c720637e4ea0ac45869423c1e361bff34bda6b7/multilingual_ctc.int8.onnx",
+          "size": 224762204,
+          "sha256": "e08e27ae5669b39f0c378fae101bbbb9a80505f74f9b66719c309bf5b894a480",
+          "bytes": 224762204
+        },
+        {
+          "name": "tokens.txt",
+          "url": "https://huggingface.co/istupakov/gigaam-multilingual-ctc-onnx/resolve/4c720637e4ea0ac45869423c1e361bff34bda6b7/multilingual_vocab.txt",
+          "size": 393,
+          "sha256": "4d130287892e1099fedfb3f93c4b4cf8a263151158801680b28977d1be4133f4",
+          "bytes": 393
+        }
+      ],
+      "contract": "nemo-ctc-multi-71",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    },
+    "tinyasr_uz": {
+      "date": "2026-12-17",
+      "files": [
+        {
+          "name": "model.tzf",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/uz.tzf.gz",
+          "size": 39151265,
+          "sha256": "1d792a998e99f902e9fb5222efcbf9c0672bcd933f7b547f796dc5e29586058a",
+          "bytes": 34192838
+        },
+        {
+          "name": "silero_vad.onnx",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+          "size": 2204103,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "bytes": 1936861
+        }
+      ],
+      "contract": "tiny-v10",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    },
+    "tinyasr_ru": {
+      "date": "2026-12-17",
+      "files": [
+        {
+          "name": "model.tzf",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/en-ru-uk.tzf.gz",
+          "size": 38257705,
+          "sha256": "78ab8bfdf294829dcc804ec9403283bb9ce4e69483ea59812c49ea5934b7ee69",
+          "bytes": 33400935
+        },
+        {
+          "name": "silero_vad.onnx",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/silero_vad.onnx.gz",
+          "size": 2204103,
+          "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31",
+          "bytes": 1936861
+        }
+      ],
+      "contract": "tiny-v10",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    },
+    "whisper_small": {
+      "date": "2024-07-13",
+      "files": [
+        {
+          "name": "encoder.int8.onnx",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-encoder.int8.onnx",
+          "size": 112442483,
+          "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9",
+          "bytes": 112442483
+        },
+        {
+          "name": "decoder.int8.onnx",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-decoder.int8.onnx",
+          "size": 262226114,
+          "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee",
+          "bytes": 262226114
+        },
+        {
+          "name": "tokens.txt",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-tokens.txt",
+          "size": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+          "bytes": 816730
+        }
+      ],
+      "contract": "whisper-small",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    },
+    "diarization": {
+      "date": "2024-10-14",
+      "files": [
+        {
+          "name": "segmentation.int8.onnx",
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0/resolve/9403a6902bb58e3d5ae8c7e77c3422de279db2e0/model.int8.onnx",
+          "size": 1540506,
+          "sha256": "d582f4b4c6b48205de7e0643c57df0df5615a3c176189be3fc461e9d18827b5d",
+          "bytes": 1540506
+        },
+        {
+          "name": "embedding.onnx",
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/nemo_en_titanet_small.onnx",
+          "size": 40257283,
+          "sha256": "ad4a1802485d8b34c722d2a9d04249662f2ece5d28a7a039063ca22f515a789e",
+          "bytes": 40257283
+        }
+      ],
+      "contract": "pyannote3-titanet",
+      "notes": {
+        "en": "Verified package for offline use.",
+        "ru": "Проверенный пакет для работы офлайн.",
+        "uz": "Oflayn ishlash uchun tekshirilgan paket."
+      }
+    }
+  }
+}

@@ -11,7 +11,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.widget.Toast
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -41,14 +43,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -61,7 +61,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -76,7 +75,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
@@ -98,11 +96,19 @@ import java.io.File
 class MainActivity : ComponentActivity() {
     private lateinit var settings: Settings
     private lateinit var models: ModelManager
+    private lateinit var panel: ModelPanel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         settings = Settings(this)
         models = ModelManager(this)
+        panel = ModelPanel(models, lifecycleScope)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch(Dispatchers.IO) { CatalogUpdates.get(applicationContext).check() }
+                panel.poll()
+            }
+        }
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -198,13 +204,7 @@ class MainActivity : ComponentActivity() {
         val rec by RecorderService.state.collectAsStateWithLifecycle()
         val recError by RecorderService.error.collectAsStateWithLifecycle()
         val spec = Models.byId(settings.modelId) ?: Models.asr.first()
-        var installed by remember { mutableStateOf(models.isInstalled(spec)) }
-        LaunchedEffect(Unit) {
-            while (true) {
-                installed = withContext(Dispatchers.IO) { models.state(spec) == ModelState.Installed }
-                delay(1500)
-            }
-        }
+        val installed = panel.states[spec.id]?.installed
 
         val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
             if (uris.isNotEmpty()) addUris(uris, autoStart = false)
@@ -245,7 +245,7 @@ class MainActivity : ComponentActivity() {
                 },
             ) else TopAppBar(
                 title = { Text(getString(R.string.app_name)) },
-                actions = { IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, getString(R.string.settings)) } },
+                actions = { ModelSettingsButton(panel, onSettings) },
             )
         }) { pad ->
             LazyColumn(
@@ -253,7 +253,7 @@ class MainActivity : ComponentActivity() {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 item {
-                    val diar = if (settings.diarize && models.isInstalled(Models.diarization)) {
+                    val diar = if (settings.diarize && panel.states[Models.diarization.id]?.installed == true) {
                         getString(R.string.speakers_suffix, if (settings.speakers > 0) settings.speakers.toString() else getString(R.string.auto))
                     } else ""
                     Text(
@@ -262,7 +262,7 @@ class MainActivity : ComponentActivity() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (!installed) item {
+                if (installed == false) item {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                         Column(Modifier.padding(16.dp)) {
                             Text(getString(R.string.model_missing_title), fontWeight = FontWeight.Bold)
@@ -320,7 +320,7 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 Button(
                                     onClick = { TranscriptionService.start(this@MainActivity) },
-                                    enabled = queued > 0 && installed,
+                                    enabled = queued > 0 && installed == true,
                                 ) { Text(getString(R.string.transcribe_n, queued)) }
                             }
                             if (failed > 0 && !running) TextButton(onClick = { Jobs.retryFailed() }) { Text(getString(R.string.retry)) }
@@ -603,7 +603,7 @@ class MainActivity : ComponentActivity() {
         Scaffold(topBar = {
             TopAppBar(
                 title = { Text(job.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, getString(R.string.back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, getString(R.string.back)) } },
                 actions = {
                     IconButton(onClick = { renaming = true }) { Icon(Icons.Default.Edit, getString(R.string.rename)) }
                     IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Default.Delete, getString(R.string.delete)) }
@@ -658,39 +658,30 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun SettingsScreen(onBack: () -> Unit) {
-        var tick by remember { mutableIntStateOf(0) }
-        LaunchedEffect(Unit) { while (true) { delay(1000); tick++ } }
-        val scope = rememberCoroutineScope()
         var selected by remember { mutableStateOf(settings.modelId) }
         var language by remember { mutableStateOf(settings.language) }
         var uzbekMode by remember { mutableStateOf(settings.uzbekMode) }
         var diarize by remember { mutableStateOf(settings.diarize) }
         var speakers by remember { mutableIntStateOf(settings.speakers) }
         var timestamps by remember { mutableStateOf(settings.timestamps) }
-        var states by remember { mutableStateOf(emptyMap<String, ModelState>()) }
-        LaunchedEffect(tick) {
-            states = withContext(Dispatchers.IO) { Models.all.associate { it.id to models.state(it) } }
-        }
 
         Scaffold(topBar = {
             TopAppBar(
                 title = { Text(getString(R.string.settings)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, getString(R.string.back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, getString(R.string.back)) } },
             )
         }) { pad ->
             LazyColumn(
                 Modifier.padding(pad).fillMaxSize().padding(horizontal = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                item { CatalogCard(panel) }
                 item { Section(getString(R.string.section_model)) }
                 items(Models.asr, key = { it.id }) { spec ->
-                    val st = states[spec.id] ?: ModelState.NotInstalled
                     ModelCard(
-                        spec, st,
-                        selectable = true,
+                        spec, panel,
                         selected = selected == spec.id,
                         onSelect = { selected = spec.id; settings.modelId = spec.id },
-                        onAction = { scope.launch(Dispatchers.IO) { modelAction(spec, st); tick++ } },
                     )
                     if (spec.id == Models.TINY_UZ && selected == spec.id) {
                         Column(Modifier.padding(start = 16.dp)) {
@@ -731,18 +722,17 @@ class MainActivity : ComponentActivity() {
                 item {
                     Section(getString(R.string.section_diar))
                     val d = Models.diarization
-                    val st = states[d.id] ?: ModelState.NotInstalled
-                    ModelCard(d, st, selectable = false, selected = false, onSelect = {},
-                        onAction = { scope.launch(Dispatchers.IO) { modelAction(d, st); tick++ } })
+                    val installed = panel.states[d.id]?.installed == true
+                    ModelCard(d, panel)
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
                         Text(getString(R.string.diar_switch), Modifier.weight(1f))
                         Switch(
-                            checked = diarize && st == ModelState.Installed,
-                            enabled = st == ModelState.Installed,
+                            checked = diarize && installed,
+                            enabled = installed,
                             onCheckedChange = { diarize = it; settings.diarize = it },
                         )
                     }
-                    if (diarize && st == ModelState.Installed) {
+                    if (diarize && installed) {
                         Text(getString(R.string.diar_count), style = MaterialTheme.typography.bodyMedium)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             listOf(0, 2, 3, 4, 5, 6).forEach { n ->
@@ -783,62 +773,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun modelAction(spec: ModelSpec, st: ModelState) {
-        when (st) {
-            is ModelState.Downloading -> models.cancel(spec)
-            ModelState.Installed -> models.delete(spec)
-            else -> models.download(spec)
-        }
-    }
-
     @Composable
     private fun Section(title: String) {
         Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
-    }
-
-    @Composable
-    private fun ModelCard(
-        spec: ModelSpec,
-        st: ModelState,
-        selectable: Boolean,
-        selected: Boolean,
-        onSelect: () -> Unit,
-        onAction: () -> Unit,
-    ) {
-        Card(Modifier.fillMaxWidth()) {
-            Row(Modifier.padding(12.dp)) {
-                if (selectable) {
-                    RadioButton(selected = selected, onClick = onSelect)
-                    Spacer(Modifier.width(4.dp))
-                }
-                Column(Modifier.weight(1f)) {
-                    Text(spec.title(this@MainActivity), fontWeight = FontWeight.Bold)
-                    Text(spec.description(this@MainActivity), style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(6.dp))
-                    when (st) {
-                        is ModelState.Downloading -> {
-                            LinearProgressIndicator(progress = { st.progress }, modifier = Modifier.fillMaxWidth())
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(getString(R.string.downloading, (st.progress * 100).toInt(), spec.sizeMb), Modifier.weight(1f),
-                                    style = MaterialTheme.typography.bodySmall)
-                                TextButton(onClick = onAction) { Text(getString(R.string.cancel)) }
-                            }
-                        }
-                        ModelState.Installed -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(getString(R.string.installed, spec.sizeMb), Modifier.weight(1f), color = Color(0xFF2E7D32),
-                                style = MaterialTheme.typography.bodySmall)
-                            TextButton(onClick = onAction) { Text(getString(R.string.delete)) }
-                        }
-                        is ModelState.Failed -> Column {
-                            Text(getString(R.string.error_colon, st.message), color = MaterialTheme.colorScheme.error,
-                                style = MaterialTheme.typography.bodySmall)
-                            OutlinedButton(onClick = onAction) { Text(getString(R.string.download_again, spec.sizeMb)) }
-                        }
-                        ModelState.NotInstalled -> OutlinedButton(onClick = onAction) { Text(getString(R.string.download, spec.sizeMb)) }
-                    }
-                }
-            }
-        }
     }
 
     // ---------------- Действия с результатом ----------------
