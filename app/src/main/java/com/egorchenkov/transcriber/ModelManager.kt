@@ -28,7 +28,18 @@ class ModelManager(context: Context) {
     private val prefs = ctx.getSharedPreferences("downloads", Context.MODE_PRIVATE)
     private val catalog get() = CatalogUpdates.get(ctx)
     fun catalogStatus() = catalog.status()
-    fun checkCatalog() = catalog.check(manual = true)
+    fun checkCatalog() {
+        catalog.check(manual = true)
+        // Only an explicit check reads all installed weights. The weekly job stays lightweight.
+        for (spec in Models.all) synchronized(spec) {
+            runCatching {
+                val storage = store(spec)
+                val dir = storage.active
+                if (storage.installed(dir) && inspect(storage, dir, known(spec), poll = false) == null &&
+                    !storage.installed(dir)) error(spec, R.string.model_corrupt)
+            }
+        }
+    }
     fun setAuto(enabled: Boolean) = catalog.setAuto(enabled)
 
     private fun store(spec: ModelSpec) = ModelStorage(
@@ -50,7 +61,7 @@ class ModelManager(context: Context) {
     private val unknown = java.util.concurrent.ConcurrentHashMap<File, ModelRelease>()
     private fun inspect(storage: ModelStorage, dir: File, known: List<ModelRelease>, poll: Boolean): LocalModel? {
         if (poll && unknown[dir] == known.first()) return null
-        val info = storage.identify(dir, known)
+        val info = storage.identify(dir, known, verify = !poll)
         if (info == null && storage.installed(dir)) unknown[dir] = known.first()
         else unknown.remove(dir)
         return info

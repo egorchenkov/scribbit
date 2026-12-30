@@ -8,10 +8,11 @@
     <string name="catalog_no_updates">No updates available</string>
     <string name="catalog_bundled">Using the built-in catalog</string>
     <string name="catalog_last_check">Last checked · %1$s</string>
-    <string name="catalog_failed">Couldn’t check for updates. Installed models still work offline.</string>
+    <string name="catalog_failed">Couldn’t refresh the catalog. You can still transcribe offline with working models.</string>
     <string name="catalog_app_needed">Update Scribbit to use the latest catalog.</string>
     <string name="catalog_weekly">Check once a week</string>
-    <string name="catalog_hint">Android may delay checks. Checks fetch only the catalog from GitHub. You choose which models to download. Transcription works offline.</string>
+    <string name="catalog_hint">Android may delay weekly checks. Only the catalog is fetched from GitHub. “Check now” also verifies model files on your phone. You choose which models to download. Transcription works offline.</string>
+    <string name="model_corrupt">Model files are damaged. Download the model again or restore a working copy if available.</string>
 
     <string name="model_installed_version">Installed · %1$s</string>
     <string name="model_unknown_version">Installed · Unknown version</string>

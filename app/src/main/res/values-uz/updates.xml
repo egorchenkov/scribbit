@@ -8,10 +8,11 @@
     <string name="catalog_no_updates">Yangilanishlar yoʻq</string>
     <string name="catalog_bundled">Ilovadagi katalog ishlatilmoqda</string>
     <string name="catalog_last_check">Oxirgi tekshiruv · %1$s</string>
-    <string name="catalog_failed">Yangilanishlarni tekshirib boʻlmadi. Oʻrnatilgan modellar oflayn ishlaydi.</string>
+    <string name="catalog_failed">Katalogni yangilab boʻlmadi. Soz modellar oflayn ishlaydi.</string>
     <string name="catalog_app_needed">Yangi katalogdan foydalanish uchun Scribbit ilovasini yangilang.</string>
     <string name="catalog_weekly">Haftada bir marta tekshirish</string>
-    <string name="catalog_hint">Android tekshiruvni kechiktirishi mumkin. Tekshiruvda GitHub’dan faqat katalog yuklanadi. Qaysi modellarni yuklab olishni oʻzingiz tanlaysiz. Nutq oflayn taniladi.</string>
+    <string name="catalog_hint">Android haftalik tekshiruvni kechiktirishi mumkin. GitHub’dan faqat katalog yuklanadi. «Tekshirish» tugmasi telefondagi model fayllarini ham tekshiradi. Qaysi modellarni yuklab olishni oʻzingiz tanlaysiz. Nutq oflayn taniladi.</string>
+    <string name="model_corrupt">Model fayllari buzilgan. Modelni qayta yuklab oling yoki mavjud boʻlsa, ishlaydigan nusxani tiklang.</string>
 
     <string name="model_installed_version">Oʻrnatilgan · %1$s</string>
     <string name="model_unknown_version">Oʻrnatilgan · versiyasi nomaʼlum</string>

@@ -8,10 +8,11 @@
     <string name="catalog_no_updates">Обновлений нет</string>
     <string name="catalog_bundled">Встроенный каталог</string>
     <string name="catalog_last_check">Последняя проверка · %1$s</string>
-    <string name="catalog_failed">Не удалось проверить обновления. Установленные модели работают офлайн.</string>
+    <string name="catalog_failed">Не удалось обновить каталог. Исправные модели работают офлайн.</string>
     <string name="catalog_app_needed">Для нового каталога обновите Scribbit.</string>
     <string name="catalog_weekly">Проверять раз в неделю</string>
-    <string name="catalog_hint">Android может отложить проверку. С GitHub загружается только каталог. Вы сами выбираете, какие модели скачать. Распознавание работает офлайн.</string>
+    <string name="catalog_hint">Android может отложить еженедельную проверку. С GitHub загружается только каталог. Кнопка «Проверить» также сверяет файлы моделей на телефоне. Модели скачиваются по вашему выбору. Распознавание работает офлайн.</string>
+    <string name="model_corrupt">Файлы модели повреждены. Скачайте модель снова или верните исправную копию, если она доступна.</string>
 
     <string name="model_installed_version">Установлена · %1$s</string>
     <string name="model_unknown_version">Установлена · версия неизвестна</string>

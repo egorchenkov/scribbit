@@ -129,6 +129,13 @@ fun checkModels(assets: File, sources: String?) {
         check(!storage().installed(storage().active))
         storage().rollback()
         check(storage().active.name == token && storage().previous == null)
+        val altered = storage().active.resolve("model.tzf")
+        val oldSize = altered.length()
+        altered.writeBytes(altered.readBytes().apply { this[0] = 0 })
+        check(altered.length() == oldSize && storage().installed(storage().active))
+        check(storage().identify(storage().active, known, verify = true) == null)
+        check(!storage().installed(storage().active) && altered.exists())
+        println("Explicit verification detects same-size changes with a valid version stamp OK")
         storage().delete()
         check(!storage().installed(storage().active))
         // Unknown pre-catalog files can still be imported once and restored by their pinned hash.

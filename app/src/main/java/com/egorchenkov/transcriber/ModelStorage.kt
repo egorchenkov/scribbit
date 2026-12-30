@@ -71,9 +71,10 @@ internal class ModelStorage(
     }
 
     /** Never turn a saved copy's own unchecked bytes into its expected checksum. */
-    fun identify(dir: File, known: List<ModelRelease>): LocalModel? {
+    fun identify(dir: File, known: List<ModelRelease>, verify: Boolean = false): LocalModel? {
         if (!installed(dir)) return null
-        readStamp(dir)?.let { return it }
+        val saved = readStamp(dir)
+        if (saved != null && !verify) return saved
         val firstImport = dir == legacy && !pointer.exists() && !stamp(dir).exists()
         val identity = try {
             fingerprint(dir)
@@ -82,8 +83,13 @@ internal class ModelStorage(
             File(dir, ".complete").delete()
             return null
         }
+        if (saved?.identity == identity) return saved
         val date = known.firstOrNull { it.identity == identity }?.date
-        if (date == null && !firstImport) return null
+        if (date == null && !firstImport) {
+            // A missing reference is inconclusive. A mismatch with a pinned hash is not.
+            if (saved != null) File(dir, ".complete").delete()
+            return null
+        }
         val info = LocalModel(identity, date)
         save(dir, info)
         return info
