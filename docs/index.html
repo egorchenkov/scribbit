@@ -15,13 +15,18 @@
   h1 { margin:18px 0 6px; font-size:40px; letter-spacing:-.5px }
   .tag { font-size:20px; margin:0 auto 26px; max-width:600px }
   .btn { display:inline-block; background:#fff; color:var(--bg); font-weight:700; padding:14px 26px; border-radius:12px; text-decoration:none; font-size:18px }
-  .btn:hover { background:#e8f4f5 }
+  .btn:hover { background:#e8f4f5; color:#095f67 }
   .sub { font-size:14px; margin-top:10px }
   header :focus-visible { outline:3px solid white; outline-offset:3px }
   .lang { position:absolute; top:14px; right:16px; font-size:14px }
   .lang button { background:transparent; border:1px solid rgba(255,255,255,.6); color:#fff; border-radius:8px; padding:4px 10px; margin-left:4px; cursor:pointer }
   .lang button.on { background:#fff; color:var(--bg) }
   main { max-width:860px; margin:0 auto; padding:30px 20px 60px }
+  .release { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 16px }
+  .release h2 { margin:0 auto 0 0; font-size:22px }
+  .release a { font-size:15px; text-underline-offset:3px }
+  .release p { flex-basis:100%; margin:0 }
+  main :focus-visible, footer :focus-visible { outline:3px solid var(--bg); outline-offset:3px }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:26px 0 }
   .card { background:var(--card); border-radius:14px; padding:18px 20px }
   .card h3 { margin:0 0 6px; font-size:18px }
@@ -32,12 +37,20 @@
   a { color:var(--bg) }
   [data-l] { display:none } [data-l].on { display:block }
   span[data-l].on, a[data-l].on { display:inline }
+  @media (max-width:480px) {
+    header { padding-bottom:28px }
+    header img { width:80px; height:80px; border-radius:20px }
+    h1 { margin-top:8px; font-size:34px }
+    .tag { font-size:18px; margin-bottom:20px }
+    main { padding-top:22px }
+    .release a { order:1 }
+  }
 </style>
 </head>
 <body>
 <header style="position:relative">
   <div class="lang">
-    <button data-set="en">EN</button><button data-set="ru">RU</button><button data-set="uz">UZ</button>
+    <button data-set="en" lang="en" aria-label="English">EN</button><button data-set="ru" lang="ru" aria-label="Русский">RU</button><button data-set="uz" lang="uz" aria-label="Oʻzbekcha">UZ</button>
   </div>
   <img src="icon.svg" alt="Scribbit">
   <h1>Scribbit</h1>
@@ -58,6 +71,11 @@
 
 <main>
   <div data-l="en">
+    <section class="release">
+      <h2>What’s new in 1.2.1</h2>
+      <a href="https://github.com/egorchenkov/scribbit/releases/tag/v1.2.1">Release notes</a>
+      <p>Go to <strong>Settings → Model updates</strong> and tap <strong>Check now</strong>. Scribbit tries to refresh the catalog from GitHub, then checks the model files on your phone. The file check works offline and can spot damage even when the file size hasn’t changed.</p>
+    </section>
     <div class="grid">
       <div class="card"><h3>Choose a speech model</h3><p>TinyASR UZ writes Uzbek in Latin or Cyrillic. For Russian, try GigaAM v3 or the smaller TinyASR RU. GigaAM Multilingual covers Uzbek, Russian and Kazakh. Whisper Small supports English and about 100 other languages.</p></div>
       <div class="card"><h3>Who said what</h3><p>Speaker separation for meetings and calls: “Speaker 1: …”. Set the number of participants or leave it on auto.</p></div>
@@ -74,11 +92,19 @@
     </ol>
     <p>To update the app, add the repository to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Phones with aggressive battery managers (Huawei, Xiaomi, …) need a one-time setting — the app shows a checklist.</p>
     <h2>Model updates</h2>
-    <p>From version 1.2.0, you can update compatible models without installing another APK. Scribbit includes a signed catalog and checks GitHub for updates once a week by default. In <strong>Settings → Model updates</strong>, turn off weekly checks or tap <strong>Check now</strong>.</p>
-    <p>Downloads only start when you tap <strong>Download</strong> or <strong>Update</strong>. Scribbit verifies the files and keeps one previous version of each updated package. You can restore it offline.</p>
+    <p>You can update compatible models without installing another APK. The weekly check only fetches the signed catalog from GitHub. You can turn it off in <strong>Settings → Model updates</strong>.</p>
+    <p>Tap <strong>Download</strong> or <strong>Update</strong> to get a model. Scribbit verifies the new files before switching versions and can keep one previous version on your phone.</p>
+    <p>If version information is missing, Scribbit restores it offline when the files match a package in the built-in catalog or the last catalog saved on your phone.</p>
+    <h3>If a model is damaged</h3>
+    <p>Download it again or restore a saved copy offline if you have one. Scribbit checks the backup first. If that check fails, the current model stays in place.</p>
   </div>
 
   <div data-l="ru">
+    <section class="release">
+      <h2>Что нового в 1.2.1</h2>
+      <a href="https://github.com/egorchenkov/scribbit/releases/tag/v1.2.1">Все изменения</a>
+      <p>Откройте <strong>Настройки → Обновления моделей</strong> и нажмите <strong>«Проверить»</strong>. Scribbit запросит каталог на GitHub, затем проверит файлы моделей на телефоне. Проверка файлов работает без интернета и выявляет повреждения, даже если размер файла не изменился.</p>
+    </section>
     <div class="grid">
       <div class="card"><h3>Какую модель выбрать</h3><p>TinyASR UZ пишет по-узбекски латиницей или кириллицей. Для русского есть GigaAM v3 и компактная TinyASR RU. GigaAM Multilingual понимает узбекский, русский и казахский. Whisper Small поддерживает английский и ещё около 100 языков.</p></div>
       <div class="card"><h3>Кто что сказал</h3><p>Разделение говорящих для совещаний и созвонов: «Спикер 1: …». Укажите число участников или оставьте «авто».</p></div>
@@ -95,11 +121,19 @@
     </ol>
     <p>Для обновления приложения добавьте репозиторий в <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>. Телефонам с жёстким менеджером батареи (Huawei, Xiaomi, …) нужна разовая настройка — приложение показывает список шагов.</p>
     <h2>Обновления моделей</h2>
-    <p>С версии 1.2.0 совместимые модели можно обновлять без установки нового APK. В Scribbit встроен подписанный каталог. По умолчанию приложение раз в неделю проверяет его обновления на GitHub. В разделе <strong>«Настройки → Обновления моделей»</strong> можно отключить эту проверку или нажать <strong>«Проверить»</strong>.</p>
-    <p>Загрузка начинается только по нажатию <strong>«Скачать»</strong> или <strong>«Обновить»</strong>. Scribbit проверяет файлы и сохраняет одну предыдущую версию каждого обновлённого пакета. Вернуться к ней можно без интернета.</p>
+    <p>Совместимые модели можно обновлять без установки нового APK. Раз в неделю Scribbit загружает с GitHub только подписанный каталог. Отключить эту проверку можно в разделе <strong>«Настройки → Обновления моделей»</strong>.</p>
+    <p>Для загрузки модели нажмите <strong>«Скачать»</strong> или <strong>«Обновить»</strong>. Перед переключением Scribbit проверит новые файлы. На телефоне можно хранить одну предыдущую версию каждой модели.</p>
+    <p>Если сведения о версии потерялись, Scribbit восстановит их без интернета. Для этого файлы модели должны совпадать с пакетом из встроенного или последнего сохранённого каталога.</p>
+    <h3>Если модель повреждена</h3>
+    <p>Скачайте модель заново или верните сохранённую копию, если она есть. Для возврата интернет не нужен. Если копия не пройдёт проверку, текущая модель останется на месте.</p>
   </div>
 
   <div data-l="uz">
+    <section class="release">
+      <h2>1.2.1 versiyasidagi yangiliklar</h2>
+      <a href="https://github.com/egorchenkov/scribbit/releases/tag/v1.2.1">Barcha oʻzgarishlar</a>
+      <p><strong>Sozlamalar → Model yangilanishlari</strong> boʻlimida <strong>«Tekshirish»</strong> tugmasini bosing. Scribbit avval GitHubʼdan katalogni soʻraydi, keyin telefondagi model fayllarini tekshiradi. Fayllarni internetsiz ham tekshirish mumkin. Scribbit fayl hajmi oʻzgarmagan boʻlsa ham, uning buzilganini aniqlaydi.</p>
+    </section>
     <div class="grid">
       <div class="card"><h3>Modelni tanlang</h3><p>TinyASR UZ oʻzbekcha matnni lotin yoki kirill yozuvida beradi. Rus tili uchun GigaAM v3 yoki ixcham TinyASR RU ni tanlang. GigaAM Multilingual oʻzbek, rus va qozoq tillarini, Whisper Small esa ingliz va yana 100 ga yaqin tilni qoʻllab-quvvatlaydi.</p></div>
       <div class="card"><h3>Kim nima dedi</h3><p>Uchrashuv va qoʻngʻiroqlar uchun soʻzlovchilarni ajratish: «1-soʻzlovchi: …». Ishtirokchilar sonini koʻrsating yoki «avto» qoldiring.</p></div>
@@ -116,8 +150,11 @@
     </ol>
     <p>Ilovani yangilash uchun repozitoriyni <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> ga qoʻshing. Qattiq batareya menejeri boʻlgan telefonlarda (Huawei, Xiaomi, …) bir martalik sozlash kerak — ilova qadamlar roʻyxatini koʻrsatadi.</p>
     <h2>Model yangilanishlari</h2>
-    <p>1.2.0 versiyasidan boshlab mos modellarni yangi APK oʻrnatmasdan yangilash mumkin. Scribbit tarkibida raqamli imzo bilan tasdiqlangan katalog bor. Odatda ilova haftada bir marta GitHubʼda katalog yangilanganini tekshiradi. <strong>«Sozlamalar → Model yangilanishlari»</strong> boʻlimida bu tekshiruvni oʻchirishingiz yoki <strong>«Tekshirish»</strong> tugmasini bosishingiz mumkin.</p>
-    <p>Yuklab olish faqat <strong>«Yuklab olish»</strong> yoki <strong>«Yangilash»</strong> tugmasini bosganingizda boshlanadi. Scribbit fayllarni tekshiradi va har bir yangilangan paketning bitta oldingi versiyasini saqlaydi. Unga internetsiz qaytish mumkin.</p>
+    <p>Mos modellarni yangi APK oʻrnatmasdan yangilash mumkin. Haftalik tekshiruvda Scribbit GitHubʼdan faqat raqamli imzo bilan tasdiqlangan katalogni yuklab oladi. Bu tekshiruvni <strong>«Sozlamalar → Model yangilanishlari»</strong> boʻlimida oʻchirishingiz mumkin.</p>
+    <p>Modelni yuklab olish uchun <strong>«Yuklab olish»</strong> yoki <strong>«Yangilash»</strong> tugmasini bosing. Scribbit yangi versiyaga oʻtishdan oldin fayllarni tekshiradi. Telefonda har bir modelning bitta oldingi versiyasini saqlash mumkin.</p>
+    <p>Fayllar ilovaga kiritilgan yoki telefonda soʻnggi saqlangan katalogdagi paketga mos kelsa, Scribbit yoʻqolgan versiya maʼlumotlarini internetsiz tiklaydi.</p>
+    <h3>Model fayllari buzilgan boʻlsa</h3>
+    <p>Modelni qayta yuklab oling yoki saqlangan nusxasi boʻlsa, uni internetsiz tiklang. Scribbit avval zaxira nusxasini tekshiradi. U tekshiruvdan oʻtmasa, joriy model saqlanadi.</p>
   </div>
 </main>
 

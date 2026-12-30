@@ -8,6 +8,21 @@ Scribbit uchrashuv yozuvini, Telegram ovozli xabarini yoki istalgan audio faylni
 telefonda** matnga aylantiradi. Modelni yuklab olgach, internetsiz ishlashingiz mumkin.
 Audio va matnni oʻzingiz ulashmaguningizcha ular telefonda qoladi. Bepul, ochiq kodli (MIT).
 
+## [Scribbit 1.2.1](https://github.com/egorchenkov/scribbit/releases/tag/v1.2.1) versiyasidagi yangiliklar
+
+APK faylini 1.1.0 yoki 1.2.0 versiyasi ustiga oʻrnating. Ishlayotgan modellarni qayta yuklab olish shart emas.
+
+- **Sozlamalar → Model yangilanishlari** boʻlimida **«Tekshirish»** tugmasini bosing.
+  Scribbit avval GitHubʼdan katalogni soʻraydi, keyin telefondagi model fayllarini tekshiradi.
+  Fayllarni internetsiz ham tekshirish mumkin. Scribbit fayl hajmi oʻzgarmagan boʻlsa ham,
+  uning buzilganini aniqlaydi.
+- Fayllar ilovaga kiritilgan yoki telefonda soʻnggi saqlangan imzolangan katalogdagi paketga
+  mos kelsa, Scribbit yoʻqolgan versiya maʼlumotlarini internetsiz tiklaydi.
+- Model fayllari buzilgan boʻlsa, modelni qayta yuklab oling yoki saqlangan nusxasi boʻlsa,
+  uni internetsiz tiklang. Zaxira nusxasi tekshiruvdan oʻtmasa, joriy model saqlanadi.
+- GigaAM Multilingual modelining eski versiyasidagi xizmat maʼlumotlari buzilgan boʻlsa ham,
+  endi modelni qayta yuklab olish mumkin.
+
 ## Imkoniyatlar
 - **Oʻzbekcha / qozoqcha** (GigaAM Multilingual), **ruscha** (GigaAM v3 — tinish belgilari bilan),
   **inglizcha** va ~100 boshqa til (Whisper Small).
@@ -30,7 +45,7 @@ Nima ishlaydi:
 - kompyuterda tizim ovozini yozib, faylni Scribbit da ochish.
 
 ## Oʻrnatish
-1. [Releases](../../releases) sahifasidan `Scribbit-X.Y.Z.apk` ni yuklab oling va telefonda oching
+1. [Soʻnggi versiya](https://github.com/egorchenkov/scribbit/releases/latest) sahifasidan `Scribbit-X.Y.Z.apk` ni yuklab oling va telefonda oching
    (shu manbadan oʻrnatishga ruxsat bering). Android 8+ va 64-bitli ARM (arm64-v8a) kerak —
    soʻnggi yillardagi deyarli barcha telefonlar.
 2. Sozlamalar (tishli belgi) → nutq modelini, uchrashuvlar uchun esa «Soʻzlovchilarni ajratish»ni yuklab oling.
@@ -53,14 +68,14 @@ Yuklab olish hajmi butun MiB gacha yuqoriga yaxlitlangan.
 - Nutq detektori Silero VAD (MIT) — APK ichida.
 
 ## Modellarni yangilash
-Scribbit 1.2.0 dan boshlab mos modellarni yangi APK oʻrnatmasdan yangilash mumkin.
-APK tarkibida raqamli imzo bilan tasdiqlangan katalog bor. Odatda Scribbit haftada bir marta
-GitHubʼda katalogning yangi versiyasi borligini tekshiradi. **«Sozlamalar → Model yangilanishlari»**
-boʻlimida avtomatik tekshiruvni oʻchirishingiz yoki **«Tekshirish»** tugmasini bosishingiz mumkin.
+Mos modellarni yangi APK oʻrnatmasdan yangilash mumkin. Odatda Scribbit haftada bir marta
+GitHubʼdan faqat raqamli imzo bilan tasdiqlangan katalogni yuklab oladi.
+**«Sozlamalar → Model yangilanishlari»** boʻlimida haftalik tekshiruvni oʻchirishingiz mumkin.
+**«Tekshirish»** tugmasi telefondagi model fayllarini ham tekshiradi.
 
 Modelning yangi versiyasini yuklab olish uchun **«Yangilash»** tugmasini bosing.
 Scribbit yangi versiyaga oʻtishdan oldin fayllarning nazorat summalarini tekshiradi.
-Har bir yangilangan paketning bitta oldingi versiyasi saqlanadi. Unga internetsiz qaytish mumkin.
+Har bir paketning bitta oldingi versiyasini saqlash va unga internetsiz qaytish mumkin.
 
 ## Maxfiylik
 Scribbit nutqni telefonda taniydi va tahlil uchun maʼlumot yigʻmaydi. Internet GitHubʼdagi
