@@ -20,8 +20,8 @@ android {
         applicationId = "com.egorchenkov.transcriber"
         minSdk = 26
         targetSdk = 35
-        versionCode = 18
-        versionName = "1.2.0"
+        versionCode = 19
+        versionName = "1.2.1"
         ndk { abiFilters += "arm64-v8a" }
         // Только наши языки: без ~85 локалей из библиотек AndroidX
         resourceConfigurations += setOf("en", "ru", "uz")

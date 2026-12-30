@@ -14,6 +14,7 @@ fun checkModels(assets: File, sources: String?) {
     val bytes = File(assets, "catalog-v1.json").readBytes()
     val key = File(assets, "catalog-v1.der").readBytes()
     val current = ModelCatalog.verify(bytes, key, 18)
+    check(ModelCatalog.verify(bytes, key, 19) == current)
     check(current.releases.size == 6)
     check(runCatching { ModelCatalog.verify(bytes, key, 17) }.exceptionOrNull() is AppUpdateRequired)
     val env = JSONObject(bytes.decodeToString())
@@ -88,6 +89,34 @@ fun checkModels(assets: File, sources: String?) {
         check(storage().active.name == token)
         storage().rollback()
         check(storage().active == legacy && storage().previous?.name == token)
+        val backup = checkNotNull(storage().previous)
+        val info = backup.resolve("release.info")
+        val known = listOf(v2, original)
+        for (bad in listOf("", "broken", v2.identity + "\n2026-02-31")) {
+            info.writeText(bad)
+            check(storage().identify(backup, known) == LocalModel(v2.identity, v2.date))
+            check(info.readText() == v2.identity + "\n" + v2.date)
+        }
+        // Polling and repeated rollback must not bless a damaged copy with its own checksum.
+        val weights = backup.resolve("model.tzf")
+        val good = weights.readBytes()
+        val activeBefore = legacy.resolve("model.tzf").readBytes()
+        check(info.delete())
+        weights.writeBytes(good.copyOf().apply { this[0] = 0 })
+        repeat(2) {
+            check(storage().identify(backup, known) == null)
+            reject { storage().rollback(known) }
+            check(!info.exists() && storage().active == legacy)
+            check(legacy.resolve("model.tzf").readBytes().contentEquals(activeBefore))
+        }
+        weights.writeBytes(good)
+        storage().rollback(known)
+        check(storage().active == backup && storage().previous == legacy)
+        val oldInfo = dir.resolve("$id/legacy.info")
+        check(oldInfo.delete())
+        reject { storage().rollback(listOf(v2)) }
+        check(!oldInfo.exists() && storage().active == backup)
+        storage().rollback(known)
         storage().rollback()
         legacy.resolve("model.tzf").writeBytes(legacy.resolve("model.tzf").readBytes().apply { this[0] = 0 })
         reject { storage().rollback() }
@@ -102,6 +131,27 @@ fun checkModels(assets: File, sources: String?) {
         check(storage().active.name == token && storage().previous == null)
         storage().delete()
         check(!storage().installed(storage().active))
+        // Unknown pre-catalog files can still be imported once and restored by their pinned hash.
+        legacy.mkdirs()
+        original.files.forEach { legacy.resolve(it.name).writeText("legacy-" + it.name) }
+        legacy.resolve(".complete").writeText("")
+        val pinned = checkNotNull(storage().identify(legacy, known))
+        check(pinned.date == null && storage().identify(legacy, known) == pinned)
+        storage().prepare(token, downloads, sample(2))
+        storage().activate(token)
+        storage().rollback()
+        check(storage().active == legacy)
+        storage().delete()
+        val multi = ModelStorage(dir, legacy, "gigaam_multi", OnnxMeta.multi)
+        legacy.mkdirs()
+        val model = legacy.resolve("model.int8.onnx")
+        model.writeBytes(byteArrayOf(1) + ByteArray(OnnxMeta.multi.size))
+        legacy.resolve("tokens.txt").writeText("test")
+        legacy.resolve(".complete").writeText("model.int8.onnx\t${model.length()}\n")
+        check(multi.identify(legacy, emptyList()) == null && !multi.installed(legacy))
+        check(model.exists())
+        multi.delete()
+        println("Damaged stamps, missing checksums, same-size corruption and legacy metadata OK")
         println("Migration, corruption, interruption, cancellation, switch, offline rollback and cleanup OK")
 
         if (sources == "--live") {

@@ -42,6 +42,20 @@ class ModelManager(context: Context) {
     fun markBroken(spec: ModelSpec) = store(spec).markBroken()
 
     private fun latest(spec: ModelSpec) = catalog.current.releases.getValue(spec.id)
+    private fun known(spec: ModelSpec, release: ModelRelease = latest(spec)) =
+        listOf(release, catalog.bundled.releases.getValue(spec.id))
+
+    // A failed recovery can involve hundreds of MB. Don't repeat it on every UI poll.
+    // Never use this cache to approve a slot. Explicit actions always retry identification.
+    private val unknown = java.util.concurrent.ConcurrentHashMap<File, ModelRelease>()
+    private fun inspect(storage: ModelStorage, dir: File, known: List<ModelRelease>, poll: Boolean): LocalModel? {
+        if (poll && unknown[dir] == known.first()) return null
+        val info = storage.identify(dir, known)
+        if (info == null && storage.installed(dir)) unknown[dir] = known.first()
+        else unknown.remove(dir)
+        return info
+    }
+
     private fun pending(spec: ModelSpec) = prefs.getString("token/${spec.id}", null)
     private fun ids(spec: ModelSpec) = prefs.getString(spec.id, "").orEmpty()
         .split(',').mapNotNull { it.toLongOrNull() }.toLongArray()
@@ -62,9 +76,9 @@ class ModelManager(context: Context) {
         val storage = store(spec)
         try {
             error(spec, null)
-            val known = listOf(release, catalog.bundled.releases.getValue(spec.id))
-            if (storage.identify(storage.active, known)?.identity == release.identity) return@synchronized
-            if (storage.previous?.let { storage.identify(it, known)?.identity } == release.identity) {
+            val known = known(spec, release)
+            if (inspect(storage, storage.active, known, poll = false)?.identity == release.identity) return@synchronized
+            if (storage.previous?.let { inspect(storage, it, known, poll = false)?.identity } == release.identity) {
                 rollback(spec)
                 return@synchronized
             }
@@ -133,7 +147,7 @@ class ModelManager(context: Context) {
         if (pending(spec) != null || ModelUse.busy) return@synchronized
         try {
             val storage = store(spec)
-            storage.rollback { switch ->
+            storage.rollback(known(spec)) { switch ->
                 synchronized(ModelUse) {
                     check(!ModelUse.busy)
                     switch()
@@ -201,13 +215,13 @@ class ModelManager(context: Context) {
     fun state(spec: ModelSpec): ModelState = synchronized(spec) {
         val release = latest(spec)
         val storage = store(spec)
-        val known = listOf(release, catalog.bundled.releases.getValue(spec.id))
+        val known = known(spec, release)
         val progress = try { poll(spec, storage, release) } catch (_: Exception) {
             fail(spec)
             null
         }
-        val active = runCatching { storage.identify(storage.active, known) }.getOrNull()
-        val backup = runCatching { storage.previous?.let { storage.identify(it, known) } }.getOrNull()
+        val active = runCatching { inspect(storage, storage.active, known, poll = true) }.getOrNull()
+        val backup = runCatching { storage.previous?.let { inspect(storage, it, known, poll = true) } }.getOrNull()
         val locale = ctx.resources.configuration.locales[0].language
         val installed = active != null || isInstalled(spec)
         ModelState(

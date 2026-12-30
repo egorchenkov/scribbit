@@ -3,6 +3,7 @@ package com.egorchenkov.transcriber
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
+import java.time.LocalDate
 import java.util.UUID
 
 internal fun atomicWrite(file: File, bytes: ByteArray) {
@@ -55,16 +56,35 @@ internal class ModelStorage(
         atomicWrite(stamp(dir), (info.identity + "\n" + info.date.orEmpty()).toByteArray())
     }
 
-    /** Identify 1.0/1.1 downloads once, including GigaAM Multi's locally added ONNX suffix. */
+    private fun readStamp(dir: File): LocalModel? {
+        val file = stamp(dir)
+        if (!file.isFile || file.length() !in 1..256) return null
+        val lines = file.readLines()
+        if (lines.size !in 1..2) return null
+        val hashes = lines.first().split('-')
+        if (hashes.size != names.size || hashes.any { !digest.matches(it) }) return null
+        val date = lines.getOrNull(1)
+        // Only a pre-catalog installation may have a pinned hash with no release date.
+        if (date == null && dir != legacy) return null
+        if (date != null && runCatching { LocalDate.parse(date) }.isFailure) return null
+        return LocalModel(lines.first(), date)
+    }
+
+    /** Never turn a saved copy's own unchecked bytes into its expected checksum. */
     fun identify(dir: File, known: List<ModelRelease>): LocalModel? {
         if (!installed(dir)) return null
-        val stamp = stamp(dir)
-        if (stamp.isFile) {
-            val lines = stamp.readLines()
-            return LocalModel(lines.first(), lines.getOrNull(1))
+        readStamp(dir)?.let { return it }
+        val firstImport = dir == legacy && !pointer.exists() && !stamp(dir).exists()
+        val identity = try {
+            fingerprint(dir)
+        } catch (_: IllegalArgumentException) {
+            // Invalid ONNX suffix or truncated file. Keep the files until a clean install succeeds.
+            File(dir, ".complete").delete()
+            return null
         }
-        val identity = fingerprint(dir)
-        val info = LocalModel(identity, known.firstOrNull { it.identity == identity }?.date)
+        val date = known.firstOrNull { it.identity == identity }?.date
+        if (date == null && !firstImport) return null
+        val info = LocalModel(identity, date)
         save(dir, info)
         return info
     }
@@ -108,13 +128,13 @@ internal class ModelStorage(
     fun activate(token: String) {
         val next = slot(token)
         require(next != legacy && next !in slots() && installed(next))
-        val backup = active.takeIf(::installed) ?: previous
+        val backup = active.takeIf { installed(it) && readStamp(it) != null } ?: previous
         swap(next, backup)
     }
 
-    fun rollback(guard: (() -> Unit) -> Unit = { it() }) {
+    fun rollback(known: List<ModelRelease> = emptyList(), guard: (() -> Unit) -> Unit = { it() }) {
         val backup = checkNotNull(previous)
-        val info = checkNotNull(identify(backup, emptyList()))
+        val info = checkNotNull(identify(backup, known))
         try {
             require(fingerprint(backup) == info.identity)
         } catch (e: IllegalArgumentException) {
@@ -153,6 +173,7 @@ internal class ModelStorage(
     }
 
     companion object {
+        private val digest = Regex("[0-9a-f]{64}")
         fun newToken(): String = UUID.randomUUID().toString()
     }
 }
